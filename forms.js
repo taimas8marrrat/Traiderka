@@ -155,6 +155,7 @@
         <div class="field c3"><label for="tf-risk">Risk, % of account</label><input id="tf-risk" class="num" inputmode="decimal" autocomplete="off" value="${esc(riskInit)}"></div>
         <div class="field c3"><div class="lb">Lot</div><div class="lotv num" id="tf-lotline">—</div></div>
         <div class="prev full" id="tf-prev"></div><div class="full" id="tf-rk" aria-live="polite"></div><div class="full" id="tf-prop"></div>
+        <div class="field full"><div class="lb" id="tf-plan-lb">Followed your plan?</div><div class="dirs three" role="radiogroup" aria-labelledby="tf-plan-lb">${[['yes', 'Yes'], ['partly', 'Partly'], ['no', 'No']].map(([v, l]) => `<label><input type="radio" name="tf-plan" value="${v}"${init.plan === v ? ' checked' : ''}>${l}</label>`).join('')}</div><span class="hint">Mark it now, before the result. Then Analytics can show what the plan earns, not luck.</span></div>
         <details class="more full"${closedEdit ? ' open' : ''}><summary>More: lot, time, setup, notes, chart links</summary><div class="form f6" style="margin-top:12px">
         <div class="field c3"><label for="tf-lot">Lot (manual)</label><input id="tf-lot" class="num" inputmode="decimal" autocomplete="off" value="${editing ? esc(init.lot) : ''}"></div>
         <div class="field c3"><label for="tf-time">Entry time</label><input id="tf-time" type="datetime-local" value="${C.toInput(init.entryTime, off())}"></div>
@@ -203,6 +204,7 @@
         accId: f('tf-acc').value, symbol: f('tf-asset').value.trim(), dir: m.el.querySelector('input[name=tf-dir]:checked').value,
         entry: n(f('tf-entry').value), sl: n(f('tf-sl').value), tp: f('tf-tp').value.trim() === '' ? null : n(f('tf-tp').value), tpText: f('tf-tp').value.trim(),
         lot: n(f('tf-lot').value), entryTime: keepTime(f('tf-time').value, editing && editing.entryTime), setupId: f('tf-setup').value,
+        plan: (m.el.querySelector('input[name=tf-plan]:checked') || {}).value || '',
         links: { h1: lk('tf-l1'), m15: lk('tf-l2'), m5: lk('tf-l3') }
       };
     }
@@ -309,7 +311,7 @@
       const doc = Object.assign({}, editing || {}, {
         kind: 'trade', id: editing ? editing.id : TJ.uid8('t_'), accountId: r.accId, assetId: pd.asset.id, symbol: pd.asset.symbol,
         dir: r.dir, entry: r.entry, sl: r.sl, tp: r.tp, lot: r.lot, pipSize: pd.ps, pipValue: pd.pv, entryTime: r.entryTime,
-        setupId: r.setupId, topicIds: topicIds.slice(0, 20), links: r.links, status: editing ? editing.status : 'open', createdAt: editing ? editing.createdAt : Date.now()
+        setupId: r.setupId, plan: r.plan, topicIds: topicIds.slice(0, 20), links: r.links, status: editing ? editing.status : 'open', createdAt: editing ? editing.createdAt : Date.now()
       });
       if (cd) Object.assign(doc, cd);
       if (await saveIn(m, doc)) toast(editing ? 'Trade updated' : 'Trade opened');
