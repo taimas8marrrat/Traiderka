@@ -155,11 +155,12 @@
         <div class="field c3"><label for="tf-risk">Risk, % of account</label><input id="tf-risk" class="num" inputmode="decimal" autocomplete="off" value="${esc(riskInit)}"></div>
         <div class="field c3"><div class="lb">Lot</div><div class="lotv num" id="tf-lotline">—</div></div>
         <div class="prev full" id="tf-prev"></div><div class="full" id="tf-rk" aria-live="polite"></div><div class="full" id="tf-prop"></div>
+        <div class="field full"><label for="tf-setup">Setup</label><select id="tf-setup"></select><span class="hint" id="tf-setupnote" style="white-space:pre-wrap"></span></div>
+        <div class="field full hide" id="tf-rules-f"><div class="lb" id="tf-rules-lb">Entry checklist</div><div class="checks" id="tf-rules" role="group" aria-labelledby="tf-rules-lb"></div><span class="hint" id="tf-rules-h"></span></div>
         <div class="field full"><div class="lb" id="tf-plan-lb">Followed your plan?</div><div class="dirs three" role="radiogroup" aria-labelledby="tf-plan-lb">${[['yes', 'Yes'], ['partly', 'Partly'], ['no', 'No']].map(([v, l]) => `<label><input type="radio" name="tf-plan" value="${v}"${init.plan === v ? ' checked' : ''}>${l}</label>`).join('')}</div><span class="hint">Mark it now, before the result. Then Analytics can show what the plan earns, not luck.</span></div>
-        <details class="more full"${closedEdit ? ' open' : ''}><summary>More: lot, time, setup, notes, chart links</summary><div class="form f6" style="margin-top:12px">
+        <details class="more full"${closedEdit ? ' open' : ''}><summary>More: lot, time, notes, chart links</summary><div class="form f6" style="margin-top:12px">
         <div class="field c3"><label for="tf-lot">Lot (manual)</label><input id="tf-lot" class="num" inputmode="decimal" autocomplete="off" value="${editing ? esc(init.lot) : ''}"></div>
         <div class="field c3"><label for="tf-time">Entry time</label><input id="tf-time" type="datetime-local" value="${C.toInput(init.entryTime, off())}"></div>
-        <div class="field full"><label for="tf-setup">Setup</label><select id="tf-setup"></select><span class="hint" id="tf-setupnote" style="white-space:pre-wrap"></span></div>
         <div class="field full"><label for="tf-topic">Notes</label><div class="chips" id="tf-topics"></div><select id="tf-topic"></select><span class="hint" id="tf-topichint"></span></div>
         <div class="field c3"><label for="tf-l1">Chart 1h</label><input id="tf-l1" type="url" inputmode="url" placeholder="https://" value="${esc(L.h1 || '')}"></div>
         <div class="field c3"><label for="tf-l2">Chart 15m</label><input id="tf-l2" type="url" inputmode="url" placeholder="https://" value="${esc(L.m15 || '')}"></div>
@@ -197,6 +198,19 @@
       const has = su && ((su.notes && su.notes.trim()) || (su.links && su.links.length) || (S.setupImgs && (S.setupImgs.get(su.id) || []).length));
       el.innerHTML = has ? `${su.notes ? esc(su.notes.length > 140 ? su.notes.slice(0, 140) + '...' : su.notes) + ' ' : ''}<a href="#" class="lnk" data-act="setup-guide" data-id="${esc(su.id)}">Open guide</a>` : '';
       if (f('tf-topics')) drawTopics();
+      drawRules();
+    }
+    function drawRules() {
+      const su = S.settings.setups.find(s => s.id === f('tf-setup').value), rules = (su && su.rules) || [], box = f('tf-rules-f');
+      box.classList.toggle('hide', !rules.length);
+      if (!rules.length) { f('tf-rules').innerHTML = ''; return; }
+      const keep = editing && editing.setupId === su.id && editing.rulesN === rules.length ? editing.rulesOk || [] : [];
+      f('tf-rules').innerHTML = rules.map((r, i) => `<label class="chk"><input type="checkbox" data-rule="${i}"${keep.indexOf(i) >= 0 ? ' checked' : ''}> <span>${esc(r)}</span></label>`).join('');
+      rulesHint();
+    }
+    function rulesHint() {
+      const all = [...m.el.querySelectorAll('[data-rule]')], ok = all.filter(c => c.checked).length;
+      f('tf-rules-h').textContent = all.length ? (ok === all.length ? 'All rules met.' : `${ok} of ${all.length} rules met. You can still open the trade.`) : '';
     }
     function read() {
       const lk = id => f(id).value.trim();
@@ -205,6 +219,7 @@
         entry: n(f('tf-entry').value), sl: n(f('tf-sl').value), tp: f('tf-tp').value.trim() === '' ? null : n(f('tf-tp').value), tpText: f('tf-tp').value.trim(),
         lot: n(f('tf-lot').value), entryTime: keepTime(f('tf-time').value, editing && editing.entryTime), setupId: f('tf-setup').value,
         plan: (m.el.querySelector('input[name=tf-plan]:checked') || {}).value || '',
+        rules: [...m.el.querySelectorAll('[data-rule]')].map(c => c.checked),
         links: { h1: lk('tf-l1'), m15: lk('tf-l2'), m5: lk('tf-l3') }
       };
     }
@@ -266,6 +281,7 @@
       syncLot(); preview();
     });
     f('tf-setup').addEventListener('change', setupNote);
+    f('tf-rules').addEventListener('change', rulesHint);
     f('tf-topic').addEventListener('change', e => { e.stopPropagation(); addTopic(e.target.value); });
     m.el.addEventListener('click', e => {
       const a = e.target.closest('[data-tf-topic]'), x = e.target.closest('[data-tf-untopic]');
@@ -311,7 +327,7 @@
       const doc = Object.assign({}, editing || {}, {
         kind: 'trade', id: editing ? editing.id : TJ.uid8('t_'), accountId: r.accId, assetId: pd.asset.id, symbol: pd.asset.symbol,
         dir: r.dir, entry: r.entry, sl: r.sl, tp: r.tp, lot: r.lot, pipSize: pd.ps, pipValue: pd.pv, entryTime: r.entryTime,
-        setupId: r.setupId, plan: r.plan, topicIds: topicIds.slice(0, 20), links: r.links, status: editing ? editing.status : 'open', createdAt: editing ? editing.createdAt : Date.now()
+        setupId: r.setupId, plan: r.plan, rulesN: r.rules.length, rulesOk: r.rules.map((v, i) => (v ? i : -1)).filter(i => i >= 0), topicIds: topicIds.slice(0, 20), links: r.links, status: editing ? editing.status : 'open', createdAt: editing ? editing.createdAt : Date.now()
       });
       if (cd) Object.assign(doc, cd);
       if (await saveIn(m, doc)) toast(editing ? 'Trade updated' : 'Trade opened');

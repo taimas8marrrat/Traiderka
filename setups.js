@@ -78,7 +78,10 @@
       root.innerHTML = `<div class="mh"><h2>${esc(s.name)}${s.archived ? ' <span class="pill">Archived</span>' : ''}</h2><button class="btn ghost sm" data-act="close-modal">Done</button></div>
         <div class="td-stats"><div class="st"><span class="k">Trades</span><span class="v num">${st.n}</span></div><div class="st"><span class="k">Win rate</span><span class="v num">${st.win == null ? '—' : st.win + '%'}</span></div><div class="st"><span class="k">Average</span><span class="v num ${TJ.sgn(st.avg)}">${st.avg == null ? '—' : rf(st.avg)}</span></div></div>
         <div class="form"><div class="field full"><label for="sp-name">Name</label><input id="sp-name" maxlength="80" value="${esc(s.name)}" autocomplete="off"></div>
-        <div class="field full"><label for="sp-notes">How to trade it</label><textarea id="sp-notes" rows="6" maxlength="3000" placeholder="Conditions, entry, stop, target, when to skip">${esc(s.notes || '')}</textarea></div></div>
+        <div class="field full"><label for="sp-notes">How to trade it</label><textarea id="sp-notes" rows="6" maxlength="3000" placeholder="Conditions, entry, stop, target, when to skip">${esc(s.notes || '')}</textarea></div>
+        <div class="field full"><label for="sp-rules">Entry checklist, one rule per line</label><textarea id="sp-rules" rows="4" maxlength="1000" placeholder="Trend on 1h in my direction
+Pullback to the level
+Stop behind the structure">${esc((s.rules || []).join('\n'))}</textarea><span class="hint">Up to 8 short rules. They show as checkboxes in the trade form when you pick this setup.</span></div></div>
         <h3 class="sh">Photos of an ideal setup</h3><div class="imgs">${thumbs(id, true)}${im.length < MAX_IMGS ? '<label class="addimg"><input id="sp-file" type="file" accept="image/*" multiple hidden>+ Add photos</label>' : ''}</div><div class="hint">Up to ${MAX_IMGS} photos. They are shrunk and stored privately with your data.</div>
         <h3 class="sh">Links with examples</h3><div class="lks">${linksHtml(s, true) || '<div class="hint">No links yet.</div>'}</div>
         ${(s.links || []).length < MAX_LINKS ? '<div class="addlk"><input id="sp-ll" maxlength="80" placeholder="Label" aria-label="Link label"><input id="sp-lu" type="url" inputmode="url" placeholder="https://" aria-label="Link address"><button class="btn" data-sp="addlink">Add</button></div>' : ''}
@@ -99,6 +102,9 @@
       } else if (e.target.id === 'sp-notes') {
         const v = e.target.value.slice(0, 3000);
         await TJ.saveSettings(x => { const t = x.setups.find(i => i.id === id); if (t) t.notes = v; });
+      } else if (e.target.id === 'sp-rules') {
+        const v = e.target.value.split('\n').map(r => r.trim()).filter(Boolean).slice(0, 8).map(r => r.slice(0, 120));
+        await TJ.saveSettings(x => { const t = x.setups.find(i => i.id === id); if (t) t.rules = v; });
       } else if (e.target.id === 'sp-file') {
         const files = [...e.target.files], room = MAX_IMGS - imgsOf(id).length;
         if (!files.length) return;
@@ -136,6 +142,7 @@
     const im = imgsOf(id);
     const m = TJ.modal(`<div class="mh"><h2>${esc(s.name)}</h2><button class="btn ghost sm" data-act="close-modal">Close</button></div>
       ${s.notes ? `<p class="pre">${esc(s.notes)}</p>` : '<div class="hint">No instructions yet.</div>'}
+      ${(s.rules || []).length ? `<h3 class="sh">Entry checklist</h3><ul class="rules-l">${s.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
       ${im.length ? `<div class="imgs">${thumbs(id, false)}</div>` : ''}
       ${(s.links || []).length ? `<div class="lks">${linksHtml(s, false)}</div>` : ''}
       <div class="mf"><button class="btn" data-sp="edit">Edit setup</button><span class="grow"></span><button class="btn primary" data-act="close-modal">Close</button></div>`, { wide: true });

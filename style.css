@@ -545,3 +545,5 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{b
 #tf-topichint .chip{margin:4px 4px 0 0}
 @media (max-width:560px){.ntadd{flex-direction:column;align-items:stretch}}
 .dirs.three{grid-template-columns:1fr 1fr 1fr}
+.checks{display:flex;flex-direction:column;gap:6px}.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--s2);cursor:pointer}.chk:has(input:checked){border-color:var(--acc);background:var(--accbg)}.chk input{margin-top:3px}
+.rules-l{margin:0 0 8px;padding-left:20px;display:flex;flex-direction:column;gap:4px}

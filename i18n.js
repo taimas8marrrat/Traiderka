@@ -173,6 +173,13 @@
     'When two sessions are open, the one that opened most recently wins, so 14:00 London time is New York (it opened at 08:00 New York time). Outside all sessions the trade is Off-hours.': 'Если открыты две сессии, считается та, что открылась позже, поэтому 14:00 по Лондону это Нью-Йорк (он открылся в 08:00 по Нью-Йорку). Вне всех сессий сделка относится к «Вне сессий».',
     'Swap nights roll at 17:00 New York time, and the prop daily limit resets at midnight Berlin time. Both follow daylight saving time automatically.': 'Своп начисляется в 17:00 по Нью-Йорку, а дневной лимит пропа обнуляется в полночь по Берлину. Оба учитывают летнее время автоматически.',
     'This market has no daylight saving time.': 'На этом рынке нет летнего времени.',
+    // setup checklist
+    'Entry checklist': 'Чек-лист входа', 'Trend on 1h in my direction\nPullback to the level\nStop behind the structure': 'Тренд на 1ч в мою сторону\nОткат к уровню\nСтоп за структурой', 'Entry checklist, one rule per line': 'Чек-лист входа, одно правило в строке', 'All rules met.': 'Все правила выполнены.',
+    'Up to 8 short rules. They show as checkboxes in the trade form when you pick this setup.': 'До 8 коротких правил. Они появятся галочками в форме сделки, когда вы выберете этот сетап.',
+    'More: lot, time, notes, chart links': 'Ещё: лот, время, заметки, графики', 'All setup rules met': 'Все правила сетапа выполнены', 'Some rules missed': 'Часть правил пропущена',
+    'How to trade it': 'Как торговать', 'Conditions, entry, stop, target, when to skip': 'Условия, вход, стоп, цель, когда пропустить', 'Photos of an ideal setup': 'Фото идеального сетапа',
+    'Links with examples': 'Ссылки с примерами', 'No instructions yet.': 'Пока нет инструкций.', 'Average': 'Среднее', 'Archived': 'В архиве', '+ Add photos': '+ Добавить фото',
+    'Open guide': 'Открыть гайд', 'Label': 'Подпись', 'Link label': 'Подпись ссылки', 'Link address': 'Адрес ссылки', 'No links yet.': 'Пока нет ссылок.',
     // toasts and confirms
     'Trade opened': 'Сделка открыта', 'Trade updated': 'Сделка обновлена', 'Continue': 'Продолжить', 'Delete all data?': 'Удалить все данные?',
     'Every account, trade, setup, note, resource, backtest and setting in this browser will be deleted. Export a backup first.': 'Все счета, сделки, сетапы, заметки, ресурсы, бэктесты и настройки в этом браузере будут удалены. Сначала сделайте бэкап.'
@@ -205,6 +212,8 @@
     [/^"(.+)" cost (\S+) over (\d+) trades\.$/, (m, s, r, n) => `«${RU[s] || s}» стоила ${r}, ${tr(n)}.`],
     [/^Daily loss stop is reached: (\S+)\. Stopping here is a good call\. Review the day tomorrow\.$/, (m, r) => `Дневной стоп достигнут: ${r}. Остановиться сейчас верное решение. Разберите день завтра.`],
     [/^Trade limit for today is reached: (\d+) of (\d+)\.$/, (m, a, b) => `Лимит сделок на сегодня достигнут: ${a} из ${b}.`],
+    [/^(\d+) of (\d+) rules met\. You can still open the trade\.$/, (m, a, b) => `Выполнено ${a} из ${b} правил. Сделку всё равно можно открыть.`],
+    [/^Up to (\d+) photos\. They are shrunk and stored privately with your data\.$/, (m, n) => `До ${n} фото. Они сжимаются и хранятся вместе с вашими данными.`],
     [/^Last (\d+): (.*)$/, (m, n, r) => `Последние ${n}: ${r}`],
     [/^Max (\S+), longest underwater (.+)$/, (m, a, b) => `Макс. ${a}, дольше всего ниже пика ${b}`],
     [/^Max loss streak (\d+), max win streak (\d+)$/, (m, a, b) => `Макс. серия убытков ${a}, прибылей ${b}`],

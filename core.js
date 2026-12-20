@@ -256,6 +256,7 @@
       if (!optNum(d.commission, 0, 1e7) || !optNum(d.swap, -1e7, 1e7) || !optNum(d.netOverride, -1e9, 1e9) || !optNum(d.createdAt, 0, T_MAX)) return false;
       if (!optStr(d.setupId, 80) || !optStr(d.errorId, 80) || !optStr(d.assetId, 80)) return false;
       if (d.plan !== undefined && ['', 'yes', 'partly', 'no'].indexOf(d.plan) < 0) return false;
+      if (d.rulesN !== undefined && !(Number.isInteger(d.rulesN) && d.rulesN >= 0 && d.rulesN <= 8 && Array.isArray(d.rulesOk) && d.rulesOk.length <= d.rulesN && d.rulesOk.every(i => Number.isInteger(i) && i >= 0 && i < d.rulesN))) return false;
       if (d.topicIds !== undefined && !(Array.isArray(d.topicIds) && d.topicIds.length <= 20 && d.topicIds.every(x => typeof x === 'string' && x.length <= 80))) return false;
       if (d.links !== undefined && d.links !== null) {
         if (typeof d.links !== 'object' || Array.isArray(d.links)) return false;
@@ -278,6 +279,7 @@
       const o = { id: x.id, name: x.name.trim().slice(0, 80), archived: x.archived === true };
       if (withNotes) {
         o.notes = typeof x.notes === 'string' ? x.notes.slice(0, 3000) : '';
+        o.rules = Array.isArray(x.rules) ? x.rules.filter(r => typeof r === 'string' && r.trim()).slice(0, 8).map(r => r.trim().slice(0, 120)) : [];
         o.links = Array.isArray(x.links) ? x.links.filter(l => l && typeof l.url === 'string' && /^https:\/\//i.test(l.url) && l.url.length <= 500).slice(0, 10).map(l => ({ url: l.url, label: typeof l.label === 'string' ? l.label.slice(0, 80) : '' })) : [];
       }
       out.push(o);
@@ -672,6 +674,8 @@
     return {
       yes: summary(yes, mode), partly: summary(g('partly'), mode), no: summary(no, mode), none: summary(g(''), mode),
       marked: list.length - g('').length,
+      allRules: summary(list.filter(x => x.t.rulesN > 0 && x.t.rulesOk.length === x.t.rulesN), mode),
+      missedRules: summary(list.filter(x => x.t.rulesN > 0 && x.t.rulesOk.length < x.t.rulesN), mode),
       goodLoss: yes.filter(x => x.c.net < 0).length, goodWin: yes.filter(x => x.c.net > 0).length,
       luckyWin: no.filter(x => x.c.net > 0).length, badLoss: no.filter(x => x.c.net < 0).length
     };
