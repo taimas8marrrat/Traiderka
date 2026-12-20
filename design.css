@@ -58,3 +58,5 @@ body{background:transparent;font-feature-settings:'cv11','ss01';letter-spacing:-
 .seg button[aria-pressed=true],.modesw button[aria-pressed=true],.ptabs button[aria-selected=true]{background:var(--card)}
 .pill,.vchip{font-weight:600}
 .verdict h1 .sofar{font-size:.38em;font-weight:600;letter-spacing:-.02em;opacity:.7;white-space:nowrap}
+.review-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.focus .kicker{margin-bottom:6px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}.focus-t{margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em}

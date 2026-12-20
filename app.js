@@ -47,7 +47,7 @@
   /* ---------- data layer ---------- */
   const path = id => 'data/users/' + S.uid + '/' + id;
   function derive() {
-    const accounts = [], assets = [], trades = [], adjusts = [], resources = [], topics = [], btests = [], btrades = [], baccs = [], bsess = [];
+    const accounts = [], assets = [], trades = [], adjusts = [], resources = [], topics = [], reviews = [], btests = [], btrades = [], baccs = [], bsess = [];
     let settings = null;
     const imgs = new Map(), timgs = new Map();
     let bad = 0; const badIds = [];
@@ -65,13 +65,14 @@
       else if (d.kind === 'bsess') bsess.push(d);
       else if (d.kind === 'resource') resources.push(d);
       else if (d.kind === 'topic') topics.push(d);
+      else if (d.kind === 'review') reviews.push(d);
       else if (d.kind === 'topicimg') { if (!timgs.has(d.topicId)) timgs.set(d.topicId, []); timgs.get(d.topicId).push(d); }
       else if (d.kind === 'setupimg') { if (!imgs.has(d.setupId)) imgs.set(d.setupId, []); imgs.get(d.setupId).push(d); }
     }
     accounts.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
     S.accounts = accounts; S.assets = assets; S.trades = trades;
     S.adjusts = adjusts.filter(a => accounts.some(x => x.id === a.accountId)).sort((x, y) => x.time - y.time);
-    S.resources = resources; S.topics = topics;
+    S.resources = resources; S.topics = topics; S.reviews = reviews;
     S.btests = btests; S.btrades = btrades; S.baccs = baccs; S.bsess = bsess;
     S.settings = C.mergeSettings(settings);
     imgs.forEach(l => l.sort((x, y) => (x.createdAt || 0) - (y.createdAt || 0)));
@@ -405,6 +406,7 @@
     h += '<section class="trio">' + S.settings.heroStats.map(k => stats[k]()).join('') + '</section>';
     const dr = TJ.dayRules();
     if (dr.length) h += '<section class="rules">' + dr.map(m => `<div class="rule">${esc(m)}</div>`).join('') + '</section>';
+    if (TJ.reviewHtml) h += TJ.reviewHtml();
     let detail = '';
     detail += '<section><div class="tiles">' + st.items.map(i => {
       const m = META[i.id], open = S.openTile === i.id;
