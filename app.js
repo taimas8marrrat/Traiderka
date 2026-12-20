@@ -406,6 +406,7 @@
     h += '<section class="trio">' + S.settings.heroStats.map(k => stats[k]()).join('') + '</section>';
     const dr = TJ.dayRules();
     if (dr.length) h += '<section class="rules">' + dr.map(m => `<div class="rule">${esc(m)}</div>`).join('') + '</section>';
+    if (TJ.recallHtml) h += TJ.recallHtml();
     if (TJ.reviewHtml) h += TJ.reviewHtml();
     let detail = '';
     detail += '<section><div class="tiles">' + st.items.map(i => {
