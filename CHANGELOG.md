@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Setups: "Entry checklist", up to 8 short rules. In the trade form, picking the setup shows them as checkboxes, with "x of y rules met". Never blocks the trade.
+- The Setup field moved out of "More" in the trade form, next to "Followed your plan?".
+- Analytics > Errors > Plan vs result: rows for trades with all setup rules met and with some missed.
 - Russian interface. Switch in Settings > General > Language, or with RU / EN at the top of the intro. English stays the default.
 - Weekly review on the dashboard: guess last week's result, costliest mistake and best setup, then see the real numbers side by side, with your average match rate. Write one "if…, then…" focus; it shows on the dashboard all week. Reviews are kept in backups.
 - Trade form: "Followed your plan?" Yes / Partly / No, marked at entry, before the result.
