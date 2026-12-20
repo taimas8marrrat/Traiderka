@@ -78,7 +78,7 @@
     root.id = 'intro';
     root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Welcome to Traiderka');
     root.innerHTML = `<div class="ix-glow" aria-hidden="true"></div>
-      <div class="ix-top"><div class="ix-logo">${LOGO}Traiderka</div><button type="button" class="ix-skip" data-ix="skip">Skip intro</button></div>
+      <div class="ix-top"><div class="ix-logo">${LOGO}Traiderka</div><span class="ix-tr"><button type="button" class="ix-skip ix-lang" data-ix="lang" aria-label="Language">${window.TJLang && TJLang.get() === 'ru' ? 'EN' : 'RU'}</button><button type="button" class="ix-skip" data-ix="skip">Skip intro</button></span></div>
       <div class="ix-stage" aria-live="polite"></div>
       <div class="ix-foot"><div class="ix-dots" aria-hidden="true">${SLIDES.map(() => '<i></i>').join('')}</div>
         <div class="ix-nav"><button type="button" class="ix-back" data-ix="back">Back</button><button type="button" class="ix-next" data-ix="next"></button></div></div>`;
@@ -134,6 +134,7 @@
     const a = t.dataset.ix;
     if (a === 'next') go(1);
     else if (a === 'back') go(-1);
+    else if (a === 'lang') { if (window.TJLang) TJLang.set(TJLang.get() === 'ru' ? 'en' : 'ru'); }
     else if (a === 'skip') { idx = SLIDES.length - 1; draw(true); }
   }
   function onKey(e) {

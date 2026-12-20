@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Russian interface. Switch in Settings > General > Language, or with RU / EN at the top of the intro. English stays the default.
 - Weekly review on the dashboard: guess last week's result, costliest mistake and best setup, then see the real numbers side by side, with your average match rate. Write one "if…, then…" focus; it shows on the dashboard all week. Reviews are kept in backups.
 - Trade form: "Followed your plan?" Yes / Partly / No, marked at entry, before the result.
 - Analytics > Errors: "Plan vs result" with good losses, plan wins, lucky wins and off-plan losses, and results split by plan mark. Advice card when off-plan trades lose.
