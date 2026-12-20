@@ -181,6 +181,10 @@
     'Links with examples': 'Ссылки с примерами', 'No instructions yet.': 'Пока нет инструкций.', 'Average': 'Среднее', 'Archived': 'В архиве', '+ Add photos': '+ Добавить фото',
     'Open guide': 'Открыть гайд', 'Label': 'Подпись', 'Link label': 'Подпись ссылки', 'Link address': 'Адрес ссылки', 'No links yet.': 'Пока нет ссылок.',
     'Not today': 'Не сегодня', 'Show rules': 'Показать правила', 'Missed some': 'Что-то забыл', 'Remembered all': 'Вспомнил все', 'Fine. It comes back tomorrow.': 'Хорошо. Повторим завтра.', 'Good. Again tomorrow.': 'Отлично. Повторим завтра.',
+    'When trading feels too heavy': 'Если трейдинг даётся слишком тяжело',
+    'If trading brings debt, constant stress or dark thoughts, take a break and talk to someone you trust. You can also call for help. In Kazakhstan:': 'Если трейдинг приносит долги, постоянный стресс или тяжёлые мысли, сделайте паузу и поговорите с близким человеком. Можно и позвонить за помощью. В Казахстане:',
+    ', free 24/7 contact center, including psychological help. In danger, call': ', бесплатный круглосуточный контакт-центр, в том числе психологическая помощь. При опасности звоните',
+    '. Other countries:': '. Другие страны:',
     // toasts and confirms
     'Trade opened': 'Сделка открыта', 'Trade updated': 'Сделка обновлена', 'Continue': 'Продолжить', 'Delete all data?': 'Удалить все данные?',
     'Every account, trade, setup, note, resource, backtest and setting in this browser will be deleted. Export a backup first.': 'Все счета, сделки, сетапы, заметки, ресурсы, бэктесты и настройки в этом браузере будут удалены. Сначала сделайте бэкап.'
