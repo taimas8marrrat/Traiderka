@@ -160,3 +160,4 @@
 @keyframes ixGrow{from{transform:scaleX(0)}}
 @keyframes ixOut{to{opacity:0;transform:translateX(-24px)}}
 @media (prefers-reduced-motion:reduce){#intro *,#ixtour *{animation:none!important;transition:none!important}}
+#intro .ix-tr{display:flex;gap:20px;align-items:center}#intro .ix-lang{font-weight:600}
