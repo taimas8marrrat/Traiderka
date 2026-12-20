@@ -544,3 +544,4 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{b
 .chip .x{border:0;background:none;color:inherit;font-size:16px;line-height:1;cursor:pointer;padding:0 0 0 4px}
 #tf-topichint .chip{margin:4px 4px 0 0}
 @media (max-width:560px){.ntadd{flex-direction:column;align-items:stretch}}
+.dirs.three{grid-template-columns:1fr 1fr 1fr}

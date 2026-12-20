@@ -249,6 +249,7 @@
       if (d.status === 'closed' && !(fin(d.exit) && d.exit > 0 && d.exit < 1e9 && fin(d.exitTime) && d.exitTime >= d.entryTime && d.exitTime <= T_MAX)) return false;
       if (!optNum(d.commission, 0, 1e7) || !optNum(d.swap, -1e7, 1e7) || !optNum(d.netOverride, -1e9, 1e9) || !optNum(d.createdAt, 0, T_MAX)) return false;
       if (!optStr(d.setupId, 80) || !optStr(d.errorId, 80) || !optStr(d.assetId, 80)) return false;
+      if (d.plan !== undefined && ['', 'yes', 'partly', 'no'].indexOf(d.plan) < 0) return false;
       if (d.topicIds !== undefined && !(Array.isArray(d.topicIds) && d.topicIds.length <= 20 && d.topicIds.every(x => typeof x === 'string' && x.length <= 80))) return false;
       if (d.links !== undefined && d.links !== null) {
         if (typeof d.links !== 'object' || Array.isArray(d.links)) return false;
@@ -658,6 +659,17 @@
     const w = list.filter(x => x.c.net > 0 && x.c.durMin != null).map(x => x.c.durMin), l = list.filter(x => x.c.net < 0 && x.c.durMin != null).map(x => x.c.durMin);
     return { win: w.length ? mean(w) : null, loss: l.length ? mean(l) : null, nWin: w.length, nLoss: l.length };
   }
+  /* Process vs outcome: trades grouped by the plan mark set at entry, and the 2x2 of plan (yes/no) against win/loss. */
+  function planSplit(list, mode) {
+    const g = v => list.filter(x => (x.t.plan || '') === v);
+    const yes = g('yes'), no = g('no');
+    return {
+      yes: summary(yes, mode), partly: summary(g('partly'), mode), no: summary(no, mode), none: summary(g(''), mode),
+      marked: list.length - g('').length,
+      goodLoss: yes.filter(x => x.c.net < 0).length, goodWin: yes.filter(x => x.c.net > 0).length,
+      luckyWin: no.filter(x => x.c.net > 0).length, badLoss: no.filter(x => x.c.net < 0).length
+    };
+  }
   function afterLosses(list, k, mode) {
     const byExit = list.slice().sort(byExit_);
     const exits = byExit.map(x => x.t.exitTime);
@@ -721,6 +733,9 @@
     // after losses
     const al = afterLosses(list, 2, mode);
     if (al.after.n >= Math.max(5, Math.floor(bmin / 2)) && al.after.expR < 0 && (al.rest.expR == null || al.after.expR < al.rest.expR)) fix.push({ prio: 3, score: -al.after.expR, tab: 'errors', title: 'Pause after 2 losses', text: `The next trade after 2 losses in a row averages ${al.after.expR.toFixed(2)}R over ${al.after.n} trades.` + early(al.after.n) });
+    // off-plan trades
+    const ps = planSplit(list, mode);
+    if (ps.no.n >= 5 && ps.no.expR != null && ps.no.expR < 0 && (ps.yes.expR == null || ps.no.expR < ps.yes.expR)) fix.push({ prio: 2, score: -ps.no.expR + 1, tab: 'errors', title: 'Off-plan trades', text: `Trades marked "not by plan" average ${ps.no.expR.toFixed(2)}R over ${ps.no.n} trades` + (ps.yes.n ? `, by plan ${ps.yes.expR >= 0 ? '+' : ''}${ps.yes.expR.toFixed(2)}R.` : '.') + early(ps.no.n) });
     const sortF = (a, b) => a.prio - b.prio || b.score - a.score;
     return { strengthen: strengthen.sort(sortF).slice(0, 3), fix: fix.sort(sortF).slice(0, 3) };
   }
@@ -729,7 +744,7 @@
     num, sum, mean, std, localParts, toInput, fromInput, dayKeyLocal, weekKey, parseDate, tzParts, zonedToUtc, tzDayKey, swapNights, validateDoc, offsetMin, nextDst, thPreset, thName, btStats, btR, CURRENCIES,
     DEFAULT_SETTINGS, mergeSettings, sessionOf, periodRange, calcTrade, byExit, isDone, curve, ddInfo, streaks, rulesStreak, winWeeks,
     stability, propState, lvl, riskCheck, ADJ_TYPES,
-    val, rv, summary, groupBy, periodTable, histogram, errorCost, rrRealized, durations, afterLosses, overtrading, hourStats, heat, buildCards
+    val, rv, summary, groupBy, periodTable, histogram, errorCost, rrRealized, durations, afterLosses, overtrading, hourStats, heat, buildCards, planSplit
   };
   root.TJCore = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

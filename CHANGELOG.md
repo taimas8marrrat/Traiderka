@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Trade form: "Followed your plan?" Yes / Partly / No, marked at entry, before the result.
+- Analytics > Errors: "Plan vs result" with good losses, plan wins, lucky wins and off-plan losses, and results split by plan mark. Advice card when off-plan trades lose.
 - Dashboard: new "Days within rules" tile (default). It counts trading days in a row with no error tag, no more trades than your daily limit and no trade after the daily loss stop. Days off do not reset it.
 - The Streak tile is now "Losing streak" and no longer counts wins in a row.
 - Verdict reads "Stable so far" and names the number of trades behind it.
