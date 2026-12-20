@@ -76,3 +76,45 @@
     });
   };
 })();
+
+/* Rule recall: before trading, recall one setup's entry rules from memory, then reveal and self-check.
+   Spaced repetition (Leitner boxes): remembered moves the setup to a longer gap (1, 3, 7, 14 days), missed brings it back tomorrow.
+   Kept on this device in localStorage. Skippable for the day; nothing is locked or lost. */
+(function () {
+  'use strict';
+  const TJ = window.TJ, S = TJ.S, A = TJ.act, esc = TJ.esc, C = TJ.C;
+  const KEY = 'traiderka-recall', GAPS = [1, 3, 7, 14];
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+  const save = o => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* ignore */ } };
+  const today = () => C.dayKeyLocal(Date.now(), S.settings.tzOffset);
+  const addDays = (key, n) => { const d = new Date(key + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  let open = false;
+
+  function dueSetup() {
+    const st = load(), t = today();
+    if (st._day === t) return null;
+    const withRules = S.settings.setups.filter(s => !s.archived && (s.rules || []).length);
+    const due = withRules.filter(s => !st[s.id] || st[s.id].due <= t);
+    if (!due.length) return null;
+    const used = id => S.all.filter(x => x.t.setupId === id).length;
+    return due.sort((a, b) => ((st[a.id] || {}).box || 0) - ((st[b.id] || {}).box || 0) || used(b.id) - used(a.id))[0];
+  }
+  TJ.recallHtml = function () {
+    if (!S.accounts.length) return '';
+    const s = dueSetup();
+    if (!s) return '';
+    const n = s.rules.length;
+    if (!open) return `<section class="card review-cta"><div><b>Before you trade: ${esc(s.name)}</b><div class="mut">Recall its ${n} entry rule${n === 1 ? '' : 's'} from memory, then check. 30 seconds.</div></div><div style="display:flex;gap:8px"><button class="btn ghost" data-act="recall-skip">Not today</button><button class="btn primary" data-act="recall-show" data-id="${esc(s.id)}">Show rules</button></div></section>`;
+    return `<section class="card"><div class="hd"><h2>${esc(s.name)}: entry rules</h2></div><ol class="rules-l">${s.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" data-act="recall-res" data-id="${esc(s.id)}" data-ok="0">Missed some</button><button class="btn primary" data-act="recall-res" data-id="${esc(s.id)}" data-ok="1">Remembered all</button></div></section>`;
+  };
+  A['recall-show'] = () => { open = true; TJ.render(); };
+  A['recall-skip'] = () => { const st = load(); st._day = today(); save(st); open = false; TJ.render(); };
+  A['recall-res'] = el => {
+    const st = load(), id = el.dataset.id, ok = el.dataset.ok === '1', t = today();
+    const box = ok ? Math.min(GAPS.length - 1, ((st[id] || {}).box ?? -1) + 1) : 0;
+    st[id] = { box, due: addDays(t, ok ? GAPS[box] : 1) };
+    st._day = t; save(st); open = false;
+    TJ.toast(ok ? `Good. ${GAPS[box] === 1 ? 'Again tomorrow' : `Again in ${GAPS[box]} days`}.` : 'Fine. It comes back tomorrow.');
+    TJ.render();
+  };
+})();

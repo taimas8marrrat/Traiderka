@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Dashboard: "Before you trade" card. Recall one setup's entry rules from memory, then show them and mark Remembered all or Missed some. Remembered setups come back after 1, 3, 7, then 14 days; missed ones tomorrow. "Not today" hides it for the day.
 - Setups: "Entry checklist", up to 8 short rules. In the trade form, picking the setup shows them as checkboxes, with "x of y rules met". Never blocks the trade.
 - The Setup field moved out of "More" in the trade form, next to "Followed your plan?".
 - Analytics > Errors > Plan vs result: rows for trades with all setup rules met and with some missed.

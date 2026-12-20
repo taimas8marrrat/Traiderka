@@ -180,6 +180,7 @@
     'How to trade it': 'Как торговать', 'Conditions, entry, stop, target, when to skip': 'Условия, вход, стоп, цель, когда пропустить', 'Photos of an ideal setup': 'Фото идеального сетапа',
     'Links with examples': 'Ссылки с примерами', 'No instructions yet.': 'Пока нет инструкций.', 'Average': 'Среднее', 'Archived': 'В архиве', '+ Add photos': '+ Добавить фото',
     'Open guide': 'Открыть гайд', 'Label': 'Подпись', 'Link label': 'Подпись ссылки', 'Link address': 'Адрес ссылки', 'No links yet.': 'Пока нет ссылок.',
+    'Not today': 'Не сегодня', 'Show rules': 'Показать правила', 'Missed some': 'Что-то забыл', 'Remembered all': 'Вспомнил все', 'Fine. It comes back tomorrow.': 'Хорошо. Повторим завтра.', 'Good. Again tomorrow.': 'Отлично. Повторим завтра.',
     // toasts and confirms
     'Trade opened': 'Сделка открыта', 'Trade updated': 'Сделка обновлена', 'Continue': 'Продолжить', 'Delete all data?': 'Удалить все данные?',
     'Every account, trade, setup, note, resource, backtest and setting in this browser will be deleted. Export a backup first.': 'Все счета, сделки, сетапы, заметки, ресурсы, бэктесты и настройки в этом браузере будут удалены. Сначала сделайте бэкап.'
@@ -214,6 +215,10 @@
     [/^Trade limit for today is reached: (\d+) of (\d+)\.$/, (m, a, b) => `Лимит сделок на сегодня достигнут: ${a} из ${b}.`],
     [/^(\d+) of (\d+) rules met\. You can still open the trade\.$/, (m, a, b) => `Выполнено ${a} из ${b} правил. Сделку всё равно можно открыть.`],
     [/^Up to (\d+) photos\. They are shrunk and stored privately with your data\.$/, (m, n) => `До ${n} фото. Они сжимаются и хранятся вместе с вашими данными.`],
+    [/^Before you trade: (.+)$/, (m, a) => `Перед торговлей: ${a}`],
+    [/^Recall its (\d+) entry rules? from memory, then check\. 30 seconds\.$/, (m, n) => `Вспомните ${n} ${pl(+n, 'правило', 'правила', 'правил')} входа по памяти, потом проверьте. 30 секунд.`],
+    [/^(.+): entry rules$/, (m, a) => `${a}: правила входа`],
+    [/^Good\. Again in (\d+) days\.$/, (m, n) => `Отлично. Повторим через ${n} ${pl(+n, 'день', 'дня', 'дней')}.`],
     [/^Last (\d+): (.*)$/, (m, n, r) => `Последние ${n}: ${r}`],
     [/^Max (\S+), longest underwater (.+)$/, (m, a, b) => `Макс. ${a}, дольше всего ниже пика ${b}`],
     [/^Max loss streak (\d+), max win streak (\d+)$/, (m, a, b) => `Макс. серия убытков ${a}, прибылей ${b}`],
