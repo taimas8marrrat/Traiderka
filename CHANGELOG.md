@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Weekly review on the dashboard: guess last week's result, costliest mistake and best setup, then see the real numbers side by side, with your average match rate. Write one "if…, then…" focus; it shows on the dashboard all week. Reviews are kept in backups.
 - Trade form: "Followed your plan?" Yes / Partly / No, marked at entry, before the result.
 - Analytics > Errors: "Plan vs result" with good losses, plan wins, lucky wins and off-plan losses, and results split by plan mark. Advice card when off-plan trades lose.
 - Dashboard: new "Days within rules" tile (default). It counts trading days in a row with no error tag, no more trades than your daily limit and no trade after the daily loss stop. Days off do not reset it.

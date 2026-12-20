@@ -229,6 +229,12 @@
         (d.entries === undefined || (Array.isArray(d.entries) && d.entries.length <= 500 && d.entries.every(e => e && typeof e.id === 'string' && e.id.length <= 80 && typeof e.text === 'string' && e.text.length <= 2000 && fin(e.t) && e.t >= 0 && e.t <= T_MAX))) &&
         ids(d.setupIds, 50) && (d.pinned === undefined || typeof d.pinned === 'boolean') && (d.archived === undefined || typeof d.archived === 'boolean') && optNum(d.createdAt, 0, T_MAX) && optNum(d.updatedAt, 0, T_MAX);
     }
+    if (d.kind === 'review') {
+      const id80 = v => typeof v === 'string' && v.length <= 80;
+      return d.id === 'rv_' + d.week && fin(d.week) && d.week >= 0 && d.week <= T_MAX && (d.predR === null || (fin(d.predR) && Math.abs(d.predR) <= 1e6)) && fin(d.actR) &&
+        id80(d.predErr) && id80(d.predSetup) && id80(d.actErr) && id80(d.actSetup) && Number.isInteger(d.hits) && d.hits >= 0 && d.hits <= 3 &&
+        typeof d.lesson === 'string' && d.lesson.length <= 200 && optNum(d.createdAt, 0, T_MAX);
+    }
     if (d.kind === 'resource') {
       return typeof d.title === 'string' && d.title.length > 0 && d.title.length <= 120 && typeof d.url === 'string' && d.url.length <= 500 && /^https:\/\/\S+$/i.test(d.url) &&
         (d.pinned === undefined || typeof d.pinned === 'boolean') && (d.archived === undefined || typeof d.archived === 'boolean') && optNum(d.createdAt, 0, T_MAX);
