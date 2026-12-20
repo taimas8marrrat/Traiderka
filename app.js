@@ -157,7 +157,7 @@
     const opened = mine.filter(x => C.dayKeyLocal(x.t.entryTime, off) === key).length;
     const r = mine.filter(x => x.t.status === 'closed' && C.dayKeyLocal(x.t.exitTime, off) === key).reduce((q, x) => q + (x.c.R || 0), 0);
     if (s.maxTradesDay > 0 && opened >= s.maxTradesDay) out.push(`Trade limit for today is reached: ${opened} of ${s.maxTradesDay}.`);
-    if (s.maxLossDayR > 0 && r <= -s.maxLossDayR + 1e-9) out.push(`Daily loss stop is reached: ${rf(r)}. Stop trading for today.`);
+    if (s.maxLossDayR > 0 && r <= -s.maxLossDayR + 1e-9) out.push(`Daily loss stop is reached: ${rf(r)}. Stopping here is a good call. Review the day tomorrow.`);
     return out;
   };
 
@@ -375,9 +375,9 @@
     const live = st.items.filter(i => !i.muted && (i.status === 'warn' || i.status === 'bad'));
     let reason;
     if (st.overall === 'nodata') reason = `${st.n} of ${min} closed trades. The verdict turns on at ${min}.`;
-    else if (!live.length) reason = 'Every indicator is inside your limits.';
+    else if (!live.length) reason = `Every indicator is inside your limits over ${st.n} trades. Past results do not promise future ones.`;
     else reason = live.slice(0, 2).map(i => META[i.id].label).join(' and ') + (live.length > 2 ? ` and ${live.length - 2} more` : '');
-    let h = `<section class="verdict ${st.overall}"><div class="kicker">Am I stable?</div><h1>${HERO[st.overall]}</h1><p>${esc(reason)}</p></section>`;
+    let h = `<section class="verdict ${st.overall}"><div class="kicker">Am I stable?</div><h1>${HERO[st.overall]}${st.overall === 'stable' ? ' <span class="sofar">so far</span>' : ''}</h1><p>${esc(reason)}</p></section>`;
     // three numbers
     const offH = S.settings.tzOffset, todayKey = C.dayKeyLocal(Date.now(), offH);
     const todays = items.filter(x => x.t.status === 'closed' && C.dayKeyLocal(x.t.exitTime, offH) === todayKey);
@@ -396,7 +396,8 @@
     const stats = {
       today: () => big('Today', todays.length ? rf(todayR) : '—', todays.length ? `${todays.length} closed trade${todays.length === 1 ? '' : 's'}` : 'No closed trades', sgn(todayR)),
       limit: () => lim ? big('Prop limit left', Math.max(0, Math.min(100, Math.floor(lim.v + 1e-9))) + '%', lim.sub, lim.lvl) : big('Drawdown', dd0 ? (dd0.cur >= 0.05 ? '−' : '') + dd0.cur.toFixed(1) + 'R' : '—', 'from the equity peak', dd0 && dd0.cur >= 3 ? 'warn' : ''),
-      streak: () => big('Streak', stk.cur ? String(stk.cur) : '—', stk.cur ? (stk.curType > 0 ? 'wins in a row' : 'losses in a row') : 'No streak', stk.cur && stk.curType < 0 && stk.cur >= 2 ? 'bad' : ''),
+      rules: () => { const rs = C.rulesStreak(items, S.settings); return big('Days within rules', rs.days ? String(rs.cur) : '—', rs.days ? (rs.cur === 1 ? 'trading day in a row' : 'trading days in a row') + ', no error tags' : 'No trading days yet', ''); },
+      streak: () => { const loss = stk.cur && stk.curType < 0; return big('Losing streak', loss ? String(stk.cur) : '0', loss ? (stk.cur === 1 ? 'loss in a row' : 'losses in a row') : 'No losses in a row', loss && stk.cur >= 2 ? 'bad' : ''); },
       drawdown: () => big('Drawdown', dd0 ? (dd0.cur >= 0.05 ? '−' : '') + dd0.cur.toFixed(1) + 'R' : '—', 'from the equity peak', dd0 && dd0.cur >= 3 ? 'warn' : ''),
       wr20: () => { const last = st.list.slice(-20), w = last.filter(x => x.c.net > 0).length, l = last.filter(x => x.c.net < 0).length; return big('Win rate', w + l ? Math.round(w / (w + l) * 100) + '%' : '—', last.length ? `last ${last.length} trades, breakeven not counted` : 'No closed trades', ''); },
       week: () => { const lp = C.localParts(Date.now(), offH), mid = Date.UTC(lp.y, lp.m - 1, lp.d) - offH * 3600000, dow = new Date(Date.UTC(lp.y, lp.m - 1, lp.d)).getUTCDay(), ws = mid - ((dow + 6) % 7) * 86400000; const wk = items.filter(x => x.t.status === 'closed' && x.t.exitTime >= ws), r = wk.reduce((s0, x) => s0 + (x.c.R || 0), 0); return big('This week', wk.length ? rf(r) : '—', wk.length ? `${wk.length} closed trade${wk.length === 1 ? '' : 's'}` : 'No closed trades', sgn(r)); }
@@ -635,7 +636,7 @@
       </div></details></section>`;
   }
   const PTABS = [['general', 'General'], ['dashboard', 'Dashboard'], ['discipline', 'Discipline'], ['sessions', 'Sessions'], ['tags', 'Error tags'], ['data', 'Data']];
-  const HERO_LABEL = { today: 'Today, R', limit: 'Prop limit left', streak: 'Streak', drawdown: 'Drawdown', wr20: 'Win rate, last 20', week: 'This week, R' };
+  const HERO_LABEL = { today: 'Today, R', limit: 'Prop limit left', rules: 'Days within rules', streak: 'Losing streak', drawdown: 'Drawdown', wr20: 'Win rate, last 20', week: 'This week, R' };
   const PRESET_TXT = { relaxed: 'Fewer warnings. For a first month of data or a wide plan.', balanced: 'The default. A normal day trader.', strict: 'Early warnings. For a strict plan and a prop challenge.' };
   function seg(items, cur, act, key) { return `<div class="seg" role="group">${items.map(([v, l]) => `<button data-act="${act}" data-v="${esc(v)}" aria-pressed="${cur === v}"${key ? ` data-key="${key}"` : ''}>${esc(l)}</button>`).join('')}</div>`; }
   function prefsView() {

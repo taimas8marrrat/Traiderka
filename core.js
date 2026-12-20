@@ -122,7 +122,7 @@
     defaultRisk: 0.5,
     maxTradesDay: 0,
     maxLossDayR: 0,
-    heroStats: ['today', 'limit', 'streak'],
+    heroStats: ['today', 'limit', 'rules'],
     minSample: 20,
     winWeeksN: 8,
     warn1: 70,
@@ -162,7 +162,7 @@
   const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/;
   const CURRENCIES = ['USD', 'EUR', 'GBP'];
   const ADJ_TYPES = ['deposit', 'withdrawal', 'fee', 'fix'];
-  const HERO_OPTS = ['today', 'limit', 'streak', 'drawdown', 'wr20', 'week'];
+  const HERO_OPTS = ['today', 'limit', 'rules', 'streak', 'drawdown', 'wr20', 'week'];
   const TH_PRESETS = {
     relaxed: { exp: { ok: 0, warn: -0.1 }, riskCv: { ok: 0.4, warn: 0.8 }, ddR: { ok: 5, warn: 10 }, lossStreak: { ok: 3, warn: 6 }, noErr: { ok: 70, warn: 50 }, winWeeks: { ok: 50, warn: 30 }, wrMargin: { ok: 2, warn: -3 } },
     balanced: null,
@@ -406,6 +406,27 @@
     let curUnderMs = 0;
     if (under) { curUnderMs = nowMs - peakT; longest = Math.max(longest, curUnderMs); }
     return { maxDD, cur, longestMs: longest, curUnderMs };
+  }
+  /* Days within rules: trading days in a row (newest first) with no error tag, no more trades than the daily limit
+     and no trade opened after the daily loss stop was hit. Days without trades are skipped, so a break day never resets it. */
+  function rulesStreak(list, S) {
+    const off = S.tzOffset, days = new Map();
+    list.forEach(x => { const k = dayKeyLocal(x.t.entryTime, off); if (!days.has(k)) days.set(k, []); days.get(k).push(x); });
+    const okDay = a => {
+      if (a.some(x => x.t.errorId)) return false;
+      if (S.maxTradesDay > 0 && a.length > S.maxTradesDay) return false;
+      if (S.maxLossDayR > 0) {
+        for (const x of a) {
+          const r = a.filter(y => y.t.status === 'closed' && y.t.exitTime <= x.t.entryTime && y !== x).reduce((q, y) => q + (y.c.R || 0), 0);
+          if (r <= -S.maxLossDayR + 1e-9) return false;
+        }
+      }
+      return true;
+    };
+    const keys = [...days.keys()].sort().reverse();
+    let cur = 0;
+    for (const k of keys) { if (okDay(days.get(k))) cur++; else break; }
+    return { cur, days: keys.length };
   }
   function streaks(list) {
     const seq = list.filter(x => x.c.net !== 0).map(x => (x.c.net > 0 ? 1 : -1));
@@ -673,38 +694,40 @@
     }
     return out;
   }
+  const EARLY_N = 30;
+  const early = n => (n < EARLY_N ? ` Early signal: ${EARLY_N}+ trades make it reliable.` : '');
   function buildCards(list, S, setupName, errorName, mode) {
     const min = S.minSample, bmin = S.bucketMin, all = summary(list, mode);
     const strengthen = [], fix = [];
     const grp = (fn, nmin) => [...groupBy(list, fn).entries()].map(([k, a]) => ({ k, s: summary(a, mode) })).filter(o => o.s.n >= nmin);
     // setups
     const setups = grp(x => x.t.setupId, min);
-    setups.filter(o => o.s.expR < 0).forEach(o => fix.push({ prio: 1, score: -o.s.expR, tab: 'setups', title: 'Stop or review', text: `Setup "${setupName(o.k)}" loses ${Math.abs(o.s.expR).toFixed(2)}R per trade over ${o.s.n} trades.` }));
+    setups.filter(o => o.s.expR < 0).forEach(o => fix.push({ prio: 1, score: -o.s.expR, tab: 'setups', title: 'Review this setup', text: `Setup "${setupName(o.k)}" loses ${Math.abs(o.s.expR).toFixed(2)}R per trade over ${o.s.n} trades.` + early(o.s.n) }));
     const bestSetup = setups.filter(o => o.s.expR > 0).sort((a, b) => b.s.expR - a.s.expR)[0];
-    if (bestSetup) strengthen.push({ prio: 1, score: bestSetup.s.expR, tab: 'setups', title: 'Keep trading this setup', text: `"${setupName(bestSetup.k)}" earns +${bestSetup.s.expR.toFixed(2)}R per trade over ${bestSetup.s.n} trades.` });
+    if (bestSetup) strengthen.push({ prio: 1, score: bestSetup.s.expR, tab: 'setups', title: 'Best setup so far', text: `"${setupName(bestSetup.k)}" earns +${bestSetup.s.expR.toFixed(2)}R per trade over ${bestSetup.s.n} trades.` + early(bestSetup.s.n) });
     // errors
     const ec = errorCost(list);
     ec.rows.filter(r => r.sumR <= -S.errLossR).slice(0, 2).forEach((r, i) => fix.push({ prio: 2, score: -r.sumR, tab: 'errors', title: i ? 'Second leak' : 'Main leak', text: `"${errorName(r.id)}" cost ${Math.abs(r.sumR).toFixed(1)}R over ${r.n} trades.` }));
     // sessions
     const sess = grp(x => sessionOf(x.t.entryTime, S), bmin).filter(o => o.s.expR > 0 && (all.expR == null || o.s.expR > all.expR));
     const bs = sess.sort((a, b) => b.s.expR - a.s.expR)[0];
-    if (bs) strengthen.push({ prio: 2, score: bs.s.expR, tab: 'time', title: 'Concentrate trading here', text: `${bs.k} session: +${bs.s.expR.toFixed(2)}R per trade over ${bs.s.n} trades.` });
+    if (bs) strengthen.push({ prio: 2, score: bs.s.expR, tab: 'time', title: 'Best session so far', text: `${bs.k} session: +${bs.s.expR.toFixed(2)}R per trade over ${bs.s.n} trades.` + early(bs.s.n) });
     // assets
     const assets = grp(x => x.t.symbol, bmin);
     const strong = assets.filter(o => o.s.expR > 0 && all.wr != null && o.s.wr > all.wr).sort((a, b) => b.s.expR - a.s.expR)[0];
-    if (strong) strengthen.push({ prio: 3, score: strong.s.expR, tab: 'assets', title: 'Strong instrument', text: `${strong.k}: win rate ${strong.s.wr.toFixed(0)}% and +${strong.s.expR.toFixed(2)}R per trade over ${strong.s.n} trades.` });
+    if (strong) strengthen.push({ prio: 3, score: strong.s.expR, tab: 'assets', title: 'Best instrument so far', text: `${strong.k}: win rate ${strong.s.wr.toFixed(0)}% and +${strong.s.expR.toFixed(2)}R per trade over ${strong.s.n} trades.` + early(strong.s.n) });
     const weak = assets.filter(o => o.s.expR < 0).sort((a, b) => a.s.expR - b.s.expR)[0];
-    if (weak) fix.push({ prio: 4, score: -weak.s.expR, tab: 'assets', title: 'Weak instrument', text: `${weak.k} loses ${Math.abs(weak.s.expR).toFixed(2)}R per trade over ${weak.s.n} trades.` });
+    if (weak) fix.push({ prio: 4, score: -weak.s.expR, tab: 'assets', title: 'Weak instrument', text: `${weak.k} loses ${Math.abs(weak.s.expR).toFixed(2)}R per trade over ${weak.s.n} trades.` + early(weak.s.n) });
     // after losses
     const al = afterLosses(list, 2, mode);
-    if (al.after.n >= Math.max(5, Math.floor(bmin / 2)) && al.after.expR < 0 && (al.rest.expR == null || al.after.expR < al.rest.expR)) fix.push({ prio: 3, score: -al.after.expR, tab: 'errors', title: 'Stop after 2 losses', text: `The next trade after 2 losses in a row averages ${al.after.expR.toFixed(2)}R over ${al.after.n} trades.` });
+    if (al.after.n >= Math.max(5, Math.floor(bmin / 2)) && al.after.expR < 0 && (al.rest.expR == null || al.after.expR < al.rest.expR)) fix.push({ prio: 3, score: -al.after.expR, tab: 'errors', title: 'Pause after 2 losses', text: `The next trade after 2 losses in a row averages ${al.after.expR.toFixed(2)}R over ${al.after.n} trades.` + early(al.after.n) });
     const sortF = (a, b) => a.prio - b.prio || b.score - a.score;
     return { strengthen: strengthen.sort(sortF).slice(0, 3), fix: fix.sort(sortF).slice(0, 3) };
   }
 
   const api = {
     num, sum, mean, std, localParts, toInput, fromInput, dayKeyLocal, weekKey, parseDate, tzParts, zonedToUtc, tzDayKey, swapNights, validateDoc, offsetMin, nextDst, thPreset, thName, btStats, btR, CURRENCIES,
-    DEFAULT_SETTINGS, mergeSettings, sessionOf, periodRange, calcTrade, byExit, isDone, curve, ddInfo, streaks, winWeeks,
+    DEFAULT_SETTINGS, mergeSettings, sessionOf, periodRange, calcTrade, byExit, isDone, curve, ddInfo, streaks, rulesStreak, winWeeks,
     stability, propState, lvl, riskCheck, ADJ_TYPES,
     val, rv, summary, groupBy, periodTable, histogram, errorCost, rrRealized, durations, afterLosses, overtrading, hourStats, heat, buildCards
   };

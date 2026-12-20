@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Dashboard: new "Days within rules" tile (default). It counts trading days in a row with no error tag, no more trades than your daily limit and no trade after the daily loss stop. Days off do not reset it.
+- The Streak tile is now "Losing streak" and no longer counts wins in a row.
+- Verdict reads "Stable so far" and names the number of trades behind it.
+- Advice cards say "so far" and add "Early signal" below 30 trades, so a short lucky run is not read as a rule.
+- Kinder daily loss stop message. Intro comparison with Notion corrected.
 - Intro presentation on first launch and after "Delete all data": Traiderka vs Excel and Notion, benefits, honest limits, tagline "Trade the plan. Track the truth."
 - Theme picker with live previews (dashboard, trade form, analytics), then a guided tour of the main buttons on desktop and phone. Replay it in Settings > General.
 - New look for the whole app: Inter font (bundled, works offline), deeper dark theme, faint grid, rounded cards, bolder numbers, pill buttons.

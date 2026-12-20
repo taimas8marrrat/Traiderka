@@ -57,3 +57,4 @@ body{background:transparent;font-feature-settings:'cv11','ss01';letter-spacing:-
 .seg,.modesw,.ptabs{background:var(--s2)}
 .seg button[aria-pressed=true],.modesw button[aria-pressed=true],.ptabs button[aria-selected=true]{background:var(--card)}
 .pill,.vchip{font-weight:600}
+.verdict h1 .sofar{font-size:.38em;font-weight:600;letter-spacing:-.02em;opacity:.7;white-space:nowrap}
