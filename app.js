@@ -261,9 +261,10 @@
     notes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg>',
     resources: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg>',
     bt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L5 19a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 19l-5-10V3"/><path d="M7.5 15h9"/></svg>',
+    progress: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.5L16 9.5"/></svg>',
     prefs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>'
   };
-  const ROUTES = [['dash', 'Dashboard'], ['analytics', 'Analytics'], ['journal', 'Journal'], ['accounts', 'Accounts'], ['setups', 'Setups'], ['notes', 'Notes'], ['resources', 'Resources'], ['prefs', 'Settings']];
+  const ROUTES = [['dash', 'Dashboard'], ['analytics', 'Analytics'], ['journal', 'Journal'], ['progress', 'Progress'], ['accounts', 'Accounts'], ['setups', 'Setups'], ['notes', 'Notes'], ['resources', 'Resources'], ['prefs', 'Settings']];
   const modeSw = cls => `<div class="modesw ${cls || ''}" role="group" aria-label="Mode"><button data-act="nav" data-r="dash" aria-pressed="${S.route !== 'bt'}">Live</button><button data-act="nav" data-r="bt" aria-pressed="${S.route === 'bt'}">Backtest</button></div>`;
   TJ.modeSw = modeSw;
   function navBtns() {
@@ -299,7 +300,7 @@
         <button class="btn ghost" data-act="reset-filters">Reset</button></div>`;
     }
     $('#bar').innerHTML = h;
-    $('#bar').classList.toggle('hide', S.route === 'prefs' || S.route === 'accounts' || S.route === 'setups' || S.route === 'notes' || S.route === 'resources');
+    $('#bar').classList.toggle('hide', S.route === 'prefs' || S.route === 'progress' || S.route === 'accounts' || S.route === 'setups' || S.route === 'notes' || S.route === 'resources');
   }
   function applyTheme() {
     const t = S.settings.theme, light = t === 'light' || (t === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
@@ -406,6 +407,7 @@
     h += '<section class="trio">' + S.settings.heroStats.map(k => stats[k]()).join('') + '</section>';
     const dr = TJ.dayRules();
     if (dr.length) h += '<section class="rules">' + dr.map(m => `<div class="rule">${esc(m)}</div>`).join('') + '</section>';
+    if (TJ.progressDashHtml) h += TJ.progressDashHtml();
     if (TJ.recallHtml) h += TJ.recallHtml();
     if (TJ.reviewHtml) h += TJ.reviewHtml();
     let detail = '';
@@ -431,6 +433,7 @@
     const open = items.filter(x => x.t.status === 'open').sort((a, b) => b.t.entryTime - a.t.entryTime);
     if (open.length) h += `<section class="card"><div class="hd"><h2>Open trades</h2><span class="mut num">${open.length}</span></div><div class="list">${open.map(x => openRow(x)).join('')}</div></section>`;
     h += `<button class="morebtn" data-act="dash-more" aria-expanded="${S.dashMore ? 'true' : 'false'}"><span>Details</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="fold${S.dashMore ? ' open' : ''}"><div class="fold-in">${detail}<div style="text-align:center"><a href="#" data-act="status-rule" class="lnk">How the status is set</a></div></div></div>`;
+    h += '<p class="advice-note">This is analytics of your trades, not a recommendation.</p>';
     return h;
   }
   function openRow(x) {
@@ -657,7 +660,7 @@
         <div class="prow"><div><b>Resources</b><div class="hint">Your saved links.</div></div><button class="btn" data-act="nav" data-r="resources">Open</button></div>
         <div class="prow"><div><b>Your time zone</b><div class="hint">Hours from UTC, for example 5 for Kazakhstan. Times in the journal and the day rules follow it.</div></div>${num('p-tz', 'tzOffset', s.tzOffset, { step: 0.5 })}</div>
         <div class="prow col"><div><b>When trading feels too heavy</b><div class="hint">If trading brings debt, constant stress or dark thoughts, take a break and talk to someone you trust. You can also call for help. In Kazakhstan: <a class="lnk" href="tel:111">111</a>, free 24/7 contact center, including psychological help. In danger, call <a class="lnk" href="tel:112">112</a>. Other countries: <a class="lnk" href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.</div></div></div>
-        <div class="prow"><div><b>About</b><div class="hint">Traiderka version ${esc(TJ.VERSION)}. Not financial advice. Provided as is, without warranty.</div></div><a class="btn" href="https://github.com/taimas8marrrat/Traiderka/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">What changed</a></div></div>`;
+        <div class="prow"><div><b>About</b><div class="hint">Traiderka version ${esc(TJ.VERSION)}. Not financial advice. Provided as is, without warranty. For adults 18+. Most day traders lose money. Trade only what you can afford to lose.</div></div><a class="btn" href="https://github.com/taimas8marrrat/Traiderka/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">What changed</a></div></div>`;
     } else if (tab === 'dashboard') {
       const opts = k => Object.keys(HERO_LABEL).map(o => `<option value="${o}"${o === s.heroStats[k] ? ' selected' : ''}>${HERO_LABEL[o]}</option>`).join('');
       body = `<div class="pset"><div class="prow col"><div><b>Three numbers on the first screen</b><div class="hint">Pick what you want to see first. A number you choose twice swaps places.</div></div><div class="trio-pick">${[0, 1, 2].map(k => `<select data-pref-hero="${k}" aria-label="Number ${k + 1}">${opts(k)}</select>`).join('')}</div></div>
@@ -666,6 +669,8 @@
       const cur = C.thName(th);
       body = `<div class="pset"><div class="prow col"><div><b>Daily rules</b><div class="hint">Your own stop for the day. When a rule is hit, the dashboard and the new-trade form show a warning. 0 turns a rule off.</div></div>
           <div class="two">${field('p-mt', 'Most trades per day', num('p-mt', 'maxTradesDay', s.maxTradesDay, { step: 1 }))}${field('p-ml', 'Loss stop per day, R', num('p-ml', 'maxLossDayR', s.maxLossDayR))}</div></div>
+        <div class="prow col"><div><b>Pause after losses</b><div class="hint">After this many losses in a row, or at the daily loss stop, Add trade first offers a short pause to reread your plan. 0 turns it off.</div></div>
+          <div class="two">${field('p-tl', 'Losses in a row', num('p-tl', 'tiltLosses', s.tiltLosses, { step: 1 }))}${field('p-tk', 'Lock Add trade, minutes', num('p-tk', 'tiltLockMin', s.tiltLockMin, { step: 1 }), 'Off (0) by default. Only you can turn it on, here.')}</div></div>
         <div class="prow col"><div><b>How strict is the verdict</b><div class="hint">${cur === 'custom' ? 'You changed the numbers by hand.' : esc(PRESET_TXT[cur])}</div></div>${seg([['relaxed', 'Relaxed'], ['balanced', 'Balanced'], ['strict', 'Strict']].concat(cur === 'custom' ? [['custom', 'Custom']] : []), cur, 'preset')}</div></div>
         <details class="more"${S.fineOpen ? ' open' : ''}><summary>Fine tune the numbers</summary><div style="margin-top:10px">
           <div class="tblw"><table><thead><tr><th class="nosort">Indicator</th><th class="nosort">Normal</th><th class="nosort">Attention</th><th class="nosort">Unit</th></tr></thead><tbody>${trow('exp', 'Expectancy, last 20', 'R, at least')}${trow('ddR', 'Drawdown', 'R, at most')}${trow('lossStreak', 'Losing streak', 'trades, at most')}${trow('noErr', 'Trades without error', '%, at least')}${trow('winWeeks', 'Winning weeks', '%, at least')}</tbody></table></div>
@@ -732,7 +737,7 @@
   A.preset = el => { if (el.dataset.v === 'custom') return; TJ.saveSettings(s => { s.th = C.thPreset(el.dataset.v); }); };
   A.nav = el => { location.hash = el.dataset.r; };
   A['more-menu'] = () => {
-    const items = [['accounts', 'Accounts'], ['setups', 'Setups'], ['notes', 'Notes'], ['resources', 'Resources'], ['prefs', 'Settings']];
+    const items = [['progress', 'Progress'], ['accounts', 'Accounts'], ['setups', 'Setups'], ['notes', 'Notes'], ['resources', 'Resources'], ['prefs', 'Settings']];
     TJ.modal(`<div class="mh"><h2>More</h2><button class="btn ghost sm" data-act="close-modal">Close</button></div><div class="list">${items.map(([r, l]) => `<button class="navb moreb" data-act="more-go" data-r="${r}">${ICON[r]}<span>${l}</span></button>`).join('')}</div>`);
   };
   A['more-go'] = el => { TJ.closeTop(); location.hash = el.dataset.r; };
@@ -767,7 +772,7 @@
     if (!TJ.loadedGuard()) return;
     if (!(await TJ.confirm({ title: 'Delete all data?', text: 'Every account, trade, setup, note, resource, backtest and setting in this browser will be deleted. Export a backup first.', ok: 'Continue', danger: true }))) return;
     if (!(await TJ.confirm({ title: 'Are you sure?', text: 'This cannot be undone.', ok: 'Delete everything', danger: true }))) return;
-    try { await S.db.clearAll(); if (window.TJIntro) window.TJIntro.reset(); location.reload(); }
+    try { await S.db.clearAll(); if (window.TJIntro) window.TJIntro.reset(); if (TJ.progressReset) TJ.progressReset(); location.reload(); }
     catch (e) { toast('Could not delete the data. The browser storage may be blocked.'); }
   };
   A['purge-bad'] = async () => {
@@ -806,8 +811,8 @@
     }
     if (el.dataset.pref !== undefined && el.dataset.pref !== '') {
       const v = C.num(el.value), pk = el.dataset.pref;
-      const badRange = (pk === 'tzOffset' && (v < -12 || v > 14)) || (pk === 'errLossR' && v < 0.5) || ((pk === 'warn1' || pk === 'warn2') && (v < 1 || v > 100)) || (pk === 'warn1' && v >= S.settings.warn2) || (pk === 'warn2' && v <= S.settings.warn1) || (pk === 'defaultRisk' && (v < 0.01 || v > 10)) || (pk === 'maxTradesDay' && (v < 0 || v > 100 || !Number.isInteger(v))) || (pk === 'maxLossDayR' && (v < 0 || v > 100));
-      if (v != null && badRange) { toast(pk === 'tzOffset' ? 'Time zone must be between -12 and 14.' : pk === 'errLossR' ? 'Enter 0.5 or more.' : pk === 'defaultRisk' ? 'Risk must be between 0.01 and 10 percent.' : pk === 'maxTradesDay' ? 'Enter a whole number from 0 to 100.' : pk === 'maxLossDayR' ? 'Enter a number from 0 to 100.' : 'Warning levels must be 1 to 100, the red one above the yellow one.'); render(); return; }
+      const badRange = (pk === 'tzOffset' && (v < -12 || v > 14)) || (pk === 'errLossR' && v < 0.5) || ((pk === 'warn1' || pk === 'warn2') && (v < 1 || v > 100)) || (pk === 'warn1' && v >= S.settings.warn2) || (pk === 'warn2' && v <= S.settings.warn1) || (pk === 'defaultRisk' && (v < 0.01 || v > 10)) || (pk === 'maxTradesDay' && (v < 0 || v > 100 || !Number.isInteger(v))) || (pk === 'maxLossDayR' && (v < 0 || v > 100)) || (pk === 'tiltLosses' && (v < 0 || v > 20 || !Number.isInteger(v))) || (pk === 'tiltLockMin' && (v < 0 || v > 240 || !Number.isInteger(v)));
+      if (v != null && badRange) { toast(pk === 'tzOffset' ? 'Time zone must be between -12 and 14.' : pk === 'errLossR' ? 'Enter 0.5 or more.' : pk === 'defaultRisk' ? 'Risk must be between 0.01 and 10 percent.' : pk === 'maxTradesDay' ? 'Enter a whole number from 0 to 100.' : pk === 'maxLossDayR' ? 'Enter a number from 0 to 100.' : pk === 'tiltLosses' ? 'Enter a whole number from 0 to 20.' : pk === 'tiltLockMin' ? 'Enter whole minutes from 0 to 240.' : 'Warning levels must be 1 to 100, the red one above the yellow one.'); render(); return; }
       const thm = /^th\.(\w+)\.(ok|warn)$/.exec(pk);
       if (thm && v != null) {
         const th = S.settings.th[thm[1]], hi = ['exp', 'noErr', 'winWeeks', 'wrMargin'].indexOf(thm[1]) >= 0;

@@ -122,6 +122,8 @@
     defaultRisk: 0.5,
     maxTradesDay: 0,
     maxLossDayR: 0,
+    tiltLosses: 3,
+    tiltLockMin: 0,
     heroStats: ['today', 'limit', 'rules'],
     minSample: 20,
     winWeeksN: 8,
@@ -291,9 +293,9 @@
     if (!saved || typeof saved !== 'object') return d;
     const num = (k, lo, hi) => { if (fin(saved[k]) && saved[k] >= lo && saved[k] <= hi) d[k] = saved[k]; };
     num('tzOffset', -12, 14); num('minSample', 5, 1000); num('winWeeksN', 4, 104); num('warn1', 1, 100); num('warn2', 1, 100);
-    num('bucketMin', 3, 1000); num('errLossR', 0.5, 1000); num('defaultRisk', 0.01, 10); num('maxTradesDay', 0, 100); num('maxLossDayR', 0, 100);
+    num('bucketMin', 3, 1000); num('errLossR', 0.5, 1000); num('defaultRisk', 0.01, 10); num('maxTradesDay', 0, 100); num('maxLossDayR', 0, 100); num('tiltLosses', 0, 20); num('tiltLockMin', 0, 240);
     for (const k of Object.keys(d)) {
-      if (['tzOffset', 'minSample', 'winWeeksN', 'warn1', 'warn2', 'bucketMin', 'errLossR', 'defaultRisk', 'maxTradesDay', 'maxLossDayR', 'heroStats', 'th', 'setups', 'errors', 'sessions', 'sessionsV', 'theme'].indexOf(k) >= 0) continue;
+      if (['tzOffset', 'minSample', 'winWeeksN', 'warn1', 'warn2', 'bucketMin', 'errLossR', 'defaultRisk', 'maxTradesDay', 'maxLossDayR', 'tiltLosses', 'tiltLockMin', 'heroStats', 'th', 'setups', 'errors', 'sessions', 'sessionsV', 'theme'].indexOf(k) >= 0) continue;
       if (saved[k] !== undefined && saved[k] !== null && typeof saved[k] === typeof d[k]) d[k] = saved[k];
     }
     if (Array.isArray(saved.heroStats) && saved.heroStats.length === 3 && saved.heroStats.every(x => HERO_OPTS.indexOf(x) >= 0)) d.heroStats = saved.heroStats.slice();

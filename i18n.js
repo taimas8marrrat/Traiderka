@@ -8,7 +8,7 @@
   const OK = ['en', 'ru', 'kk'], norm = v => (OK.indexOf(v) >= 0 ? v : 'en');
   try { lang = norm(localStorage.getItem('traiderka-lang')); } catch (e) { /* storage blocked */ }
   const setLang = v => { try { localStorage.setItem('traiderka-lang', norm(v)); } catch (e) { /* ignore */ } location.reload(); };
-  window.TJLang = { get: () => lang, set: setLang };
+  window.TJLang = { get: () => lang, set: setLang, t: s => s };
   if (lang === 'en') return;
   document.documentElement.lang = lang;
 
@@ -188,10 +188,100 @@
     '. Other countries:': '. Другие страны:',
     // toasts and confirms
     'Trade opened': 'Сделка открыта', 'Trade updated': 'Сделка обновлена', 'Continue': 'Продолжить', 'Delete all data?': 'Удалить все данные?',
-    'Every account, trade, setup, note, resource, backtest and setting in this browser will be deleted. Export a backup first.': 'Все счета, сделки, сетапы, заметки, ресурсы, бэктесты и настройки в этом браузере будут удалены. Сначала сделайте бэкап.'
+    'Every account, trade, setup, note, resource, backtest and setting in this browser will be deleted. Export a backup first.': 'Все счета, сделки, сетапы, заметки, ресурсы, бэктесты и настройки в этом браузере будут удалены. Сначала сделайте бэкап.',
+    // my progress
+    'Progress': 'Прогресс',
+    'My progress': 'Мой прогресс',
+    'Share progress': 'Поделиться прогрессом',
+    'of this month’s trades followed your plan': 'сделок этого месяца по вашему плану',
+    'Mark \"Followed your plan\" in the trade form to see this': 'Отмечайте «По плану?» в форме сделки, чтобы видеть это',
+    'Compared with yourself only': 'Сравнение только с собой',
+    'Trades by plan': 'Сделки по плану',
+    'Marked \"Followed your plan: yes\" at entry.': 'При входе отмечено «по плану: да».',
+    'Stop loss kept': 'Стоп-лосс соблюдён',
+    'Loss no bigger than 1.1R and no \"Moved SL\" tag.': 'Убыток не больше 1.1R и нет тега «Перенёс SL».',
+    'Risk within limit': 'Риск в лимите',
+    'Risk per trade at or below the account limit.': 'Риск на сделку не выше лимита счёта.',
+    'Daily loss stop kept': 'Дневной стоп соблюдён',
+    'Days that did not go past your daily loss stop.': 'Дни, когда убыток не превысил дневной стоп.',
+    'Journal complete': 'Журнал заполнен',
+    'Trade has a setup and a plan mark.': 'У сделки есть сетап и отметка плана.',
+    'Set a daily loss stop in Settings': 'Задайте дневной стоп в настройках',
+    'No trades yet': 'Сделок пока нет',
+    'No data to compare': 'Нет данных для сравнения',
+    'Same as last month': 'Как в прошлом месяце',
+    'Max drawdown': 'Макс. просадка',
+    'In R, closed trades this month': 'В R, закрытые сделки этого месяца',
+    'From the highest point of the month to the lowest after it.': 'От высшей точки месяца до низшей после неё.',
+    '% of marked trades · last 6 months': '% отмеченных сделок · последние 6 месяцев',
+    'Trades by plan, percent of marked trades, last 6 months': 'Сделки по плану, % отмеченных сделок, последние 6 месяцев',
+    'Results': 'Результаты',
+    'Last month': 'Прошлый месяц',
+    'Little data, the conclusion is unreliable': 'Мало данных, вывод ненадёжен',
+    'Average win': 'Средняя прибыль',
+    'Per winning trade, in R': 'На прибыльную сделку, в R',
+    'Average loss': 'Средний убыток',
+    'Per losing trade, in R': 'На убыточную сделку, в R',
+    'Average result per trade, in R': 'Средний результат на сделку, в R',
+    'In R': 'В R',
+    'Commission and swap': 'Комиссия и своп',
+    'Already included in the results': 'Уже учтены в результатах',
+    'Win rate alone says little. Read it with the average win and loss. Results are after commission and swap.': 'Винрейт сам по себе мало что говорит. Смотрите его вместе со средней прибылью и убытком. Результаты после комиссии и свопа.',
+    'Privacy': 'Приватность',
+    'Your data stays in this browser. Nothing is sent anywhere. No broker is connected.': 'Ваши данные остаются в этом браузере. Ничего никуда не отправляется. Брокер не подключён.',
+    'This is analytics of your trades, not a recommendation.': 'Это аналитика ваших сделок, не рекомендация.',
+    'This is analytics of your trades, not a recommendation. For adults 18+. Most day traders lose money. Trade only what you can afford to lose.': 'Это аналитика ваших сделок, не рекомендация. Только 18+. Большинство дейтрейдеров теряют деньги. Торгуйте только тем, что готовы потерять.',
+    'For adults 18+': 'Только для 18+',
+    'Most day traders lose money. Trade only what you can afford to lose.': 'Большинство дейтрейдеров теряют деньги. Торгуйте только тем, что готовы потерять.',
+    'I understand': 'Понятно',
+    'Paused': 'Пауза',
+    'You can turn the lock off in Settings, Discipline.': 'Блокировку можно выключить в Настройках, раздел Дисциплина.',
+    'Your setups have no entry rules yet. Add them on the Setups screen.': 'У ваших сетапов пока нет правил входа. Добавьте их на экране Сетапы.',
+    'Time for a pause': 'Время для паузы',
+    'A short break and a look at your plan help more than the next trade.': 'Короткий перерыв и взгляд на план помогут больше, чем следующая сделка.',
+    'Your plan': 'Ваш план',
+    'Continue to the form': 'Перейти к форме',
+    'Take a pause': 'Сделать паузу',
+    'OK': 'ОК',
+    'Private by default. Pick what to show. No amounts, balance, tickers or name unless you add them. The image is made on this device. Nothing is posted.': 'По умолчанию всё приватно. Выберите, что показать. Без сумм, баланса, тикеров и имени, если вы их сами не добавите. Картинка создаётся на этом устройстве. Ничего не публикуется.',
+    'Name or nickname (optional)': 'Имя или ник (необязательно)',
+    'Leave empty to stay anonymous': 'Оставьте пустым, чтобы остаться анонимным',
+    'This is what others will see': 'Вот что увидят другие',
+    'Hide all': 'Скрыть всё',
+    'Share': 'Поделиться',
+    'Save image': 'Сохранить картинку',
+    'Share card preview': 'Превью карточки',
+    'Log a few trades first. The card shows your process.': 'Сначала запишите несколько сделок. Карточка показывает ваш процесс.',
+    'Sharing is unavailable here. Save the image instead.': 'Здесь поделиться нельзя. Сохраните картинку.',
+    'MY TRADING PROCESS': 'МОЙ ТОРГОВЫЙ ПРОЦЕСС',
+    'Nothing selected': 'Ничего не выбрано',
+    'Analytics of my own trades. Not a recommendation.': 'Аналитика моих сделок. Не рекомендация.',
+    'Pause after losses': 'Пауза после убытков',
+    'After this many losses in a row, or at the daily loss stop, Add trade first offers a short pause to reread your plan. 0 turns it off.': 'После стольких убытков подряд или при дневном стопе кнопка «Добавить сделку» сначала предложит короткую паузу и перечитать план. 0 выключает.',
+    'Losses in a row': 'Убытков подряд',
+    'Lock Add trade, minutes': 'Блокировать добавление сделки, минут',
+    'Off (0) by default. Only you can turn it on, here.': 'По умолчанию выключено (0). Включить можете только вы, здесь.',
+    'Enter a whole number from 0 to 20.': 'Введите целое число от 0 до 20.',
+    'Enter whole minutes from 0 to 240.': 'Введите целое число минут от 0 до 240.',
+    'Traiderka version 1.0.0. Not financial advice. Provided as is, without warranty. For adults 18+. Most day traders lose money. Trade only what you can afford to lose.': 'Traiderka версия 1.0.0. Не финансовая рекомендация. Предоставляется как есть, без гарантий. Только 18+. Большинство дейтрейдеров теряют деньги. Торгуйте только тем, что готовы потерять.'
   };
 
   const PATTERNS = [
+    [/^Discipline, (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})$/, (m, mo, y) => `Дисциплина, ${MON[mo]} ${y}`],
+    [/^([↑↓]) ([+−][\d.]+)(R| pts) vs last month, (better|worse)$/, (m, a, v, u, b) => `${a} ${v}${u === 'R' ? 'R' : ' п.п.'} к прошлому месяцу, ${b === 'better' ? 'лучше' : 'хуже'}`],
+    [/^Based on (\d+) closed trades?\.$/, (m, n) => `Посчитано на ${n} ${pl(+n, 'закрытой сделке', 'закрытых сделках', 'закрытых сделках')}.`],
+    [/^(\d+) of (\d+) days$/, (m, a, b) => `${a} из ${b} дней`],
+    [/^(\d+) wins?, (\d+) loss(?:es)?$/, (m, a, b) => `${a} ${pl(+a, 'прибыльная', 'прибыльные', 'прибыльных')}, ${b} ${pl(+b, 'убыточная', 'убыточные', 'убыточных')}`],
+    [/^Add trade is paused until (\d\d:\d\d), as you set in Settings\.$/, (m, t) => `Добавление сделок на паузе до ${t}, как вы задали в настройках.`],
+    [/^The daily loss stop is reached: (\S+)\.$/, (m, r) => `Дневной стоп достигнут: ${r}.`],
+    [/^(\d+) losses in a row today\.$/, (m, n) => `Сегодня ${n} ${pl(+n, 'убыток', 'убытка', 'убытков')} подряд.`],
+    [/^(\d+) days? without breaking the risk limit$/, (m, n) => `${n} ${pl(+n, 'день', 'дня', 'дней')} без нарушения лимита риска`],
+    [/^(\d+)% of trades by plan$/, (m, n) => `${n}% сделок по плану`],
+    [/^(\d+)% of trades within the risk limit$/, (m, n) => `${n}% сделок в пределах лимита риска`],
+    [/^Stop loss kept in (\d+)% of trades$/, (m, n) => `Стоп-лосс соблюдён в ${n}% сделок`],
+    [/^Daily loss stop kept (\d+) of (\d+) days$/, (m, a, b) => `Дневной стоп соблюдён ${a} из ${b} дней`],
+    [/^Journal complete for (\d+)% of trades$/, (m, n) => `Журнал заполнен для ${n}% сделок`],
+    [/^Last 30 days · (\d+) trades$/, (m, n) => `Последние 30 дней · ${tr(n)}`],
     [/^(\d+) of (\d+) closed trades\. The verdict turns on at (\d+)\.$/, (m, a, b, c) => `${a} из ${b} закрытых сделок. Вердикт появится с ${c}.`],
     [/^Every indicator is inside your limits over (\d+) trades\. Past results do not promise future ones\.$/, (m, n) => `Все показатели в ваших рамках, ${tr(n)}. Прошлые результаты не гарантируют будущих.`],
     [/^Step (\d+) of (\d+)$/, (m, a, b) => `Шаг ${a} из ${b}`],
@@ -270,6 +360,7 @@
     const lead = s.match(/^\s*/)[0], tail = s.match(/\s*$/)[0];
     return lead + out + tail;
   }
+  window.TJLang.t = s => translate(s) || s;
   const ATTRS = ['placeholder', 'title', 'aria-label'];
   function doNode(n) {
     if (n.nodeType === 3) {
