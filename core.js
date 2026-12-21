@@ -122,7 +122,7 @@
     defaultRisk: 0.5,
     maxTradesDay: 0,
     maxLossDayR: 0,
-    tiltLosses: 3,
+    tiltLosses: 2,
     tiltLockMin: 0,
     heroStats: ['today', 'limit', 'rules'],
     minSample: 20,
