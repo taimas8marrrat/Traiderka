@@ -5,11 +5,12 @@
 (function () {
   'use strict';
   let lang = 'en';
-  try { lang = localStorage.getItem('traiderka-lang') === 'ru' ? 'ru' : 'en'; } catch (e) { /* storage blocked */ }
-  const setLang = v => { try { localStorage.setItem('traiderka-lang', v === 'ru' ? 'ru' : 'en'); } catch (e) { /* ignore */ } location.reload(); };
+  const OK = ['en', 'ru', 'kk'], norm = v => (OK.indexOf(v) >= 0 ? v : 'en');
+  try { lang = norm(localStorage.getItem('traiderka-lang')); } catch (e) { /* storage blocked */ }
+  const setLang = v => { try { localStorage.setItem('traiderka-lang', norm(v)); } catch (e) { /* ignore */ } location.reload(); };
   window.TJLang = { get: () => lang, set: setLang };
-  if (lang !== 'ru') return;
-  document.documentElement.lang = 'ru';
+  if (lang === 'en') return;
+  document.documentElement.lang = lang;
 
   const pl = (n, one, few, many) => { n = Math.abs(n) % 100; const d = n % 10; return n > 10 && n < 20 ? many : d === 1 ? one : d >= 2 && d <= 4 ? few : many; };
   const tr = n => `${n} ${pl(+n, 'сделка', 'сделки', 'сделок')}`;
@@ -253,15 +254,17 @@
     ['The next trade after 2 losses in a row averages ', 'Следующая сделка после 2 убытков подряд в среднем даёт ']
   ];
 
+  const KK = lang === 'kk' && window.TJ_KK;
+  const DICT = KK ? KK.dict : RU, PATS = KK ? KK.patterns : PATTERNS, FRAGS = KK ? KK.frag : FRAG;
   function translate(s) {
     const t = s.trim();
     if (!t || !/[A-Za-z]/.test(t)) return null;
     const arrow = / [↓↑]$/.test(t) ? t.slice(-2) : '';
-    if (arrow && RU[t.slice(0, -2)]) return s.replace(t, RU[t.slice(0, -2)] + arrow);
-    let out = RU[t];
-    if (out === undefined) for (const [re, fn] of PATTERNS) { if (re.test(t)) { out = t.replace(re, fn); break; } }
+    if (arrow && DICT[t.slice(0, -2)]) return s.replace(t, DICT[t.slice(0, -2)] + arrow);
+    let out = DICT[t];
+    if (out === undefined) for (const [re, fn] of PATS) { if (re.test(t)) { out = t.replace(re, fn); break; } }
     let f = out === undefined ? t : out;
-    for (const [a, b] of FRAG) if (f.indexOf(a) >= 0) f = f.split(a).join(b);
+    for (const [a, b] of FRAGS) if (f.indexOf(a) >= 0) f = f.split(a).join(b);
     out = f;
     if (out === t) return null;
     const lead = s.match(/^\s*/)[0], tail = s.match(/\s*$/)[0];

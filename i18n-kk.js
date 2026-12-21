@@ -1,0 +1,125 @@
+/* Traiderka: Kazakh interface strings, used by i18n.js when the language is 'kk'.
+   Machine-assisted translation: a native speaker should review it. Strings missing here stay in English. */
+(function () {
+  'use strict';
+  const MON = { Jan: 'қаң', Feb: 'ақп', Mar: 'нау', Apr: 'сәу', May: 'мам', Jun: 'мау', Jul: 'шіл', Aug: 'там', Sep: 'қыр', Oct: 'қаз', Nov: 'қар', Dec: 'жел' };
+  const tm = x => x.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, k => MON[k]);
+  const D = {
+    // navigation and bar
+    'Live': 'Нақты', 'Backtest': 'Бэктест', 'Dashboard': 'Басты бет', 'Analytics': 'Талдау', 'Journal': 'Журнал', 'Accounts': 'Шоттар', 'Setups': 'Сетаптар',
+    'Notes': 'Жазбалар', 'Resources': 'Ресурстар', 'Settings': 'Баптаулар', 'More': 'Тағы', 'Mode': 'Режим', 'Account': 'Шот', 'Period': 'Кезең',
+    'All accounts': 'Барлық шоттар', 'All time': 'Барлық уақыт', 'Today': 'Бүгін', 'This week': 'Осы апта', 'This month': 'Осы ай', 'This quarter': 'Осы тоқсан',
+    'This year': 'Осы жыл', 'Custom': 'Өз кезеңі', 'Filters': 'Сүзгілер', '+ Trade': '+ Мәміле', 'Add trade': 'Мәміле қосу', 'Forex': 'Форекс',
+    'Start with an account': 'Шоттан бастаңыз', 'Add account': 'Шот қосу',
+    'Add a Prop or Broker account, then the assets you trade on it. Then log your first trade.': 'Проп немесе брокер шотын, содан кейін саудалайтын құралдарды қосыңыз. Сосын алғашқы мәмілені жазыңыз.',
+    // intro
+    'Skip intro': 'Өткізіп жіберу', 'Forex trading journal': 'Форекс трейдер журналы', 'Your trading has a pattern.': 'Саудаңыздың өз заңдылығы бар.',
+    'Most journals hide it.': 'Журналдар оны жасырады.', 'One clear answer: are you trading your system?': 'Бір анық жауап: жүйеңіз бойынша саудалап жүрсіз бе?',
+    'Back': 'Артқа', 'See why': 'Неге', 'Next': 'Әрі қарай', 'Welcome to Traiderka': 'Traiderka-ға қош келдіңіз', 'The usual way': 'Әдеттегі жол',
+    'Spreadsheets were never built for trading.': 'Кестелер трейдингке арналмаған.', 'Formulas break': 'Формулалар бұзылады', 'One sort and it’s #REF!': 'Бір сұрыптау, және #REF!',
+    'Everything by hand': 'Бәрі қолмен', 'Risk, R and limits': 'Тәуекел, R және лимиттер', 'No limit warnings': 'Ескерту жоқ', 'Prop rules go unchecked': 'Проп ережелері тексерілмейді',
+    'Notion: all by hand': 'Notion: бәрі қолмен', 'No R or drawdown built in': 'R мен құлдырау жоқ', 'Side by side': 'Салыстыру', 'Traiderka vs Excel vs Notion.': 'Traiderka, Excel және Notion.',
+    'Feature': 'Мүмкіндік', 'Auto R and stats': 'Авто R және статистика', 'Auto': 'Авто', 'Formulas': 'Формулалар', 'Prop drawdown': 'Проп құлдырауы', 'Manual': 'Қолмен',
+    'Stability verdict': 'Тұрақтылық бағасы', 'Built in': 'Кірістірілген', 'Backtest mode': 'Бэктест режимі', '1 click': '1 басу', 'New sheet': 'Жаңа парақ', 'New database': 'Жаңа база',
+    'Private, offline': 'Жеке, офлайн', 'On device': 'Құрылғыда', 'Local file': 'Жергілікті файл', 'Device sync': 'Синхрондау', 'Export': 'Экспорт', 'Cloud': 'Бұлт',
+    'Yes': 'Иә', 'No': 'Жоқ', 'Formulas to build': 'Формула жазу', 'None': 'Қажет емес', 'Many': 'Көп', 'Some': 'Біраз',
+    'Why Traiderka': 'Неге Traiderka', 'Built around one question.': 'Бір сұрақ төңірегінде жасалған.', 'Am I stable?': 'Мен тұрақтымын ба?', 'Stable': 'Тұрақты',
+    'One verdict from your recent trades.': 'Соңғы мәмілелер бойынша бір баға.', 'Prop limit guard': 'Проп лимитін бақылау', 'Daily and total, on every trade.': 'Күндік және жалпы, әр мәміледе.',
+    'Daily limit left': 'Күндік лимит қалдығы', 'Live and Backtest': 'Нақты және бэктест', 'Tests apart from real money.': 'Тесттер нақты ақшадан бөлек.',
+    'Private by design': 'Жеке', 'No sign-up. Data stays on your device.': 'Тіркелусіз. Деректер құрылғыңызда қалады.', 'Honest limits': 'Шынайы шектеулер',
+    'What Traiderka doesn’t do yet.': 'Traiderka әзірге не істей алмайды.', 'Better to know now.': 'Алдын ала білген дұрыс.', 'No cloud sync': 'Бұлтпен синхрондау жоқ',
+    'Phone and computer don’t sync. Use Export and Import.': 'Телефон мен компьютер синхрондалмайды. Экспорт пен импортты пайдаланыңыз.', 'Manual entry': 'Қолмен енгізу',
+    'No broker import. You log each trade yourself.': 'Брокерден импорт жоқ. Әр мәмілені өзіңіз жазасыз.', 'Back up in': 'Сақтық көшірме:',
+    'Settings › Data › Export all': 'Баптаулар › Деректер › Барлығын экспорттау', 'System. Discipline. Accuracy.': 'Жүйе. Тәртіп. Дәлдік.',
+    'Choose your look': 'Көріністі таңдаңыз', 'Make it yours': 'Өзіңізге ыңғайлаңыз', 'Choose your look.': 'Көріністі таңдаңыз.', 'Change it any time in Settings.': 'Баптауларда кез келген уақытта өзгертуге болады.',
+    'Dark': 'Қараңғы', 'Light': 'Жарық', 'Easy on the eyes at night': 'Түнде көзге жайлы', 'Crisp in daylight': 'Күндіз анық', 'Selected': 'Таңдалды', 'Start the tour': 'Турды бастау',
+    'Skip tour': 'Турды өткізу', 'Tour': 'Тур', 'Pair': 'Жұп', 'Stop': 'Стоп', 'Risk': 'Тәуекел', 'Save trade': 'Мәмілені сақтау', 'Done': 'Дайын',
+    // tour
+    'Live or Backtest': 'Нақты немесе бэктест', 'Real trades or backtests. Never mixed.': 'Нақты мәмілелер немесе бэктест. Ешқашан араласпайды.', 'Log a trade': 'Мәміле жазу',
+    'R, profit and drawdown are calculated for you.': 'R, пайда және құлдырау өзі есептеледі.', 'Stable, Attention or Unstable, with the reason.': 'Тұрақты, назар немесе тұрақсыз, себебімен.',
+    'Account and period. All numbers follow.': 'Шот және кезең. Барлық сандар соған сәйкес.', 'Win rate, expectancy, best sessions.': 'Винрейт, күтім, үздік сессиялар.',
+    'Every trade, with notes and screenshots.': 'Әр мәміле жазбалар және скриншоттармен.', 'Prop and broker limits in one place.': 'Проп пен брокер лимиттері бір жерде.',
+    'Your ideal setups, with rules and photos.': 'Ережелері мен суреттері бар мінсіз сетаптар.', 'Topics with your rules and lessons.': 'Ережелер мен сабақтар тақырыптары.',
+    'Theme, risk and backups. Export often.': 'Тақырып, тәуекел және көшірмелер. Жиі экспорттаңыз.', 'Accounts, Setups, Notes and Resources.': 'Шоттар, сетаптар, жазбалар және ресурстар.',
+    'Your dashboard': 'Сіздің басты бетіңіз', 'Your verdict shows here after the first trades.': 'Баға алғашқы мәмілелерден кейін осында шығады.',
+    // dashboard
+    'so far': 'әзірге', 'Attention': 'Назар', 'Unstable': 'Тұрақсыз', 'Not enough data': 'Дерек аз', 'No closed trades': 'Жабылған мәміле жоқ', 'Drawdown': 'Құлдырау',
+    'from the equity peak': 'капитал шыңынан', 'Days within rules': 'Ереже ішіндегі күндер', 'No trading days yet': 'Әзірге сауда күні жоқ', 'Losing streak': 'Шығын сериясы',
+    'No losses in a row': 'Қатарынан шығын жоқ', 'Weekly review': 'Апта талдауы', 'Start': 'Бастау', 'Your focus this week': 'Осы аптадағы назарыңыз', 'Equity curve': 'Капитал қисығы',
+    'Total': 'Барлығы', 'Equity': 'Капитал', 'Previous peak': 'Алдыңғы шың', 'Details': 'Толығырақ', 'Expectancy, last 20': 'Күтім, соңғы 20', 'Normal': 'Қалыпты', 'Problem': 'Мәселе',
+    'Low data': 'Дерек аз', 'Current streak': 'Ағымдағы серия', 'Trades without error': 'Қатесіз мәмілелер', 'Winning weeks': 'Пайдалы апталар', 'What to strengthen': 'Нені күшейту керек',
+    'What to fix': 'Нені түзету керек', 'Best setup so far': 'Әзірге үздік сетап', 'Best session so far': 'Әзірге үздік сессия', 'Best instrument so far': 'Әзірге үздік құрал',
+    'Review this setup': 'Сетапты қайта қараңыз', 'Weak instrument': 'Әлсіз құрал', 'Main leak': 'Басты шығын көзі', 'Second leak': 'Екінші шығын көзі', 'Pause after 2 losses': '2 шығыннан кейін үзіліс',
+    'Off-plan trades': 'Жоспардан тыс мәмілелер', 'Nothing to flag from the data so far.': 'Әзірге белгілейтін ештеңе жоқ.', 'How the status is set': 'Мәртебе қалай қойылады',
+    'What to strengthen and what to fix': 'Нені күшейту, нені түзету керек', 'Every indicator is inside your limits.': 'Барлық көрсеткіш шегіңізде.', 'Export now': 'Қазір экспорттау',
+    'trading days in a row, no error tags': 'сауда күні қатарынан, қатесіз', 'trading day in a row, no error tags': 'сауда күні қатарынан, қатесіз', 'losses in a row': 'шығын қатарынан', 'loss in a row': 'шығын қатарынан',
+    // analytics
+    'Overview': 'Шолу', 'Assets': 'Құралдар', 'Time': 'Уақыт', 'Errors': 'Қателер', 'Net': 'Таза', 'Gross': 'Жалпы', 'Trades': 'Мәмілелер', 'Win rate': 'Винрейт', 'Expectancy': 'Күтім',
+    'Average R per trade': 'Мәмілеге орташа R', 'Profit factor': 'Пайда факторы', 'Avg RR': 'Орташа RR', 'Plan / actual': 'Жоспар / нақты', 'Total result': 'Жалпы нәтиже',
+    'Results by month': 'Айлар бойынша нәтиже', 'Month': 'Ай', 'Result': 'Нәтиже', 'Quarter': 'Тоқсан', 'Year': 'Жыл', 'Week': 'Апта', 'Asset': 'Құрал', 'Setup': 'Сетап', 'Total R': 'Барлығы R',
+    'Expectancy by setup': 'Сетап бойынша күтім', 'Hours of the day': 'Тәулік сағаттары', 'Off-hours': 'Сессиядан тыс', 'Asia': 'Азия', 'London': 'Лондон', 'New York': 'Нью-Йорк',
+    'Session': 'Сессия', 'Day of week': 'Апта күні', 'Day': 'Күн', 'Mon': 'Дс', 'Tue': 'Сс', 'Wed': 'Ср', 'Thu': 'Бс', 'Fri': 'Жм', 'Sat': 'Сн', 'Sun': 'Жс',
+    'Long vs short': 'Лонг және шорт', 'Direction': 'Бағыт', 'Long': 'Лонг', 'Short': 'Шорт', 'Cost of mistakes': 'Қателер құны', 'Error': 'Қате', 'Realized vs planned': 'Нақты және жоспар',
+    'Time in trade': 'Мәміледегі уақыт', 'Plan vs result': 'Жоспар және нәтиже', 'Good losses': 'Жақсы шығындар', 'By plan, still a loss. Part of the game': 'Жоспар бойынша, бірақ шығын. Ойынның бір бөлігі',
+    'Plan wins': 'Жоспарлы жеңістер', 'By plan and a win': 'Жоспар бойынша және пайда', 'Lucky wins': 'Кездейсоқ жеңістер', 'Off plan, still a win. Do not repeat': 'Жоспардан тыс, бірақ пайда. Қайталамаңыз',
+    'Off-plan losses': 'Жоспардан тыс шығындар', 'Off plan and a loss': 'Жоспардан тыс және шығын', 'Followed the plan': 'Жоспар бойынша', 'Partly': 'Ішінара', 'Not marked': 'Белгіленбеген',
+    'After a losing streak': 'Шығын сериясынан кейін', 'Overtrading': 'Овертрейдинг', 'All setup rules met': 'Сетап ережелері толық орындалды', 'Some rules missed': 'Кейбір ережелер өткізілді',
+    // journal, accounts, setups
+    'Trade journal': 'Мәмілелер журналы', 'Broker': 'Брокер', 'Prop': 'Проп', 'High risk': 'Жоғары тәуекел', 'Risk up': 'Тәуекел жоғары', 'Show archived': 'Мұрағатты көрсету',
+    'Correct balance': 'Балансты түзету', 'Assets and costs': 'Құралдар және шығындар', 'Edit': 'Өзгерту', 'Archive': 'Мұрағатқа', 'Delete': 'Жою', 'Open': 'Ашу', 'Close': 'Жабу',
+    'Add setup': 'Сетап қосу', 'New topic': 'Жаңа тақырып', 'Add link': 'Сілтеме қосу', 'No trades yet': 'Әзірге мәміле жоқ', 'No topics yet': 'Әзірге тақырып жоқ', 'No links yet': 'Әзірге сілтеме жоқ',
+    'Breakout': 'Серпіліс', 'Pullback': 'Кері қайту', 'Reversal': 'Бұрылыс', 'Moved SL': 'SL жылжыттым', 'Early exit': 'Ерте шығу', 'Revenge trade': 'Кек мәмілесі', 'Oversized lot': 'Үлкен лот',
+    'FOMO entry': 'FOMO кіру', 'Broke the plan': 'Жоспарды бұздым', 'Entry checklist': 'Кіру тізімі', 'Entry checklist, one rule per line': 'Кіру тізімі, бір жолға бір ереже',
+    'How to trade it': 'Қалай саудалау керек', 'All rules met.': 'Барлық ереже орындалды.',
+    // settings
+    'General': 'Жалпы', 'Discipline': 'Тәртіп', 'Sessions': 'Сессиялар', 'Error tags': 'Қателер', 'Data': 'Деректер', 'Theme': 'Тақырып', 'Device': 'Құрылғыдағыдай',
+    'Light, dark, or the same as your device.': 'Жарық, қараңғы немесе құрылғыдағыдай.', 'Language': 'Тіл', 'Interface language. Numbers and tickers stay the same.': 'Интерфейс тілі. Сандар мен тикерлер өзгермейді.',
+    'Intro and tour': 'Кіріспе және тур', 'Replay': 'Қайталау', 'Your time zone': 'Уақыт белдеуіңіз', 'About': 'Қосымша туралы', 'What changed': 'Не өзгерді',
+    'Backup and move data': 'Сақтық көшірме және деректерді көшіру', 'Export all (JSON)': 'Барлығын экспорттау (JSON)', 'Export trades (CSV)': 'Мәмілелерді экспорттау (CSV)',
+    'Import JSON or CSV': 'JSON не CSV импорттау', 'Delete all data': 'Барлық деректерді жою', 'Import data': 'Деректерді импорттау', 'Cancel': 'Болдырмау', 'Import': 'Импорт',
+    'Daily rules': 'Күндік ережелер', 'Most trades per day': 'Күніне ең көп мәміле', 'Loss stop per day, R': 'Күндік шығын стопы, R', 'Relaxed': 'Жұмсақ', 'Balanced': 'Орташа', 'Strict': 'Қатаң',
+    'When trading feels too heavy': 'Трейдинг тым ауыр болса',
+    'If trading brings debt, constant stress or dark thoughts, take a break and talk to someone you trust. You can also call for help. In Kazakhstan:': 'Трейдинг қарызға, үнемі күйзеліске немесе ауыр ойларға әкелсе, үзіліс жасап, сенімді адаммен сөйлесіңіз. Көмекке де қоңырау шалуға болады. Қазақстанда:',
+    ', free 24/7 contact center, including psychological help. In danger, call': ', тегін тәулік бойы байланыс орталығы, оның ішінде психологиялық көмек. Қауіп төнсе, қоңырау шалыңыз:',
+    '. Other countries:': '. Басқа елдер:',
+    // trade form
+    'New trade': 'Жаңа мәміле', 'Edit trade': 'Мәмілені өзгерту', '+ asset': '+ құрал', 'Entry': 'Кіру', 'Stop loss': 'Стоп-лосс', 'Take profit': 'Тейк-профит', 'Risk, % of account': 'Тәуекел, шоттың %',
+    'Lot': 'Лот', 'Fill the entry and stop loss to see the lot and the risk.': 'Лот пен тәуекелді көру үшін кіру мен стоп-лоссты толтырыңыз.', 'Followed your plan?': 'Жоспар бойынша ма?',
+    'Mark it now, before the result. Then Analytics can show what the plan earns, not luck.': 'Қазір, нәтижеге дейін белгілеңіз. Сонда талдау сәттілікті емес, жоспардың табысын көрсетеді.',
+    'More: lot, time, notes, chart links': 'Тағы: лот, уақыт, жазбалар, графиктер', 'Lot (manual)': 'Лот (қолмен)', 'Entry time': 'Кіру уақыты', 'No setup': 'Сетапсыз', 'Open trade': 'Мәміле ашу',
+    'Save changes': 'Сақтау', 'Breakeven': 'Нөлге', 'Exit price': 'Шығу бағасы', 'Exit time': 'Шығу уақыты', 'Commission': 'Комиссия', 'Swap': 'Своп', 'Save': 'Сақтау', 'Create': 'Жасау', 'Name': 'Атауы',
+    'Account size': 'Шот көлемі', 'Currency': 'Валюта', 'Deposit': 'Толықтыру', 'Withdrawal': 'Шешу', 'Fee': 'Комиссия', 'Note (optional)': 'Жазба (міндетті емес)',
+    // weekly review and recall
+    'Your result last week, in R': 'Өткен аптадағы нәтижеңіз, R', 'Your costliest mistake': 'Ең қымбат қатеңіз', 'Your best setup': 'Үздік сетапыңыз', 'No mistakes': 'Қатесіз',
+    'No winning setup': 'Пайдалы сетап жоқ', 'Show the numbers': 'Сандарды көрсету', 'Your guess': 'Сіздің жауабыңыз', 'The numbers': 'Сандар', 'Match': 'Сәйкес', 'Different': 'Сәйкес емес',
+    'Costliest mistake': 'Ең қымбат қате', 'Best setup': 'Үздік сетап', 'One focus for this week': 'Осы аптаға бір назар', 'Save review': 'Талдауды сақтау',
+    'If 2 losses in a row, then I stop for the day': 'Қатарынан 2 шығын болса, күнді аяқтаймын', 'Review saved': 'Талдау сақталды', 'Not today': 'Бүгін емес', 'Show rules': 'Ережелерді көрсету',
+    'Missed some': 'Біразын ұмыттым', 'Remembered all': 'Бәрін есіме түсірдім', 'Fine. It comes back tomorrow.': 'Жақсы. Ертең қайталаймыз.', 'Good. Again tomorrow.': 'Керемет. Ертең қайталаймыз.',
+    'Trade opened': 'Мәміле ашылды', 'Trade updated': 'Мәміле жаңартылды'
+  };
+  const P = [
+    [/^(\d+) of (\d+) closed trades\. The verdict turns on at (\d+)\.$/, (m, a, b, c) => `${b} жабық мәміленің ${a}. Баға ${c} мәміледен бастап шығады.`],
+    [/^Every indicator is inside your limits over (\d+) trades\. Past results do not promise future ones\.$/, (m, n) => `Барлық көрсеткіш шегіңізде, ${n} мәміле. Өткен нәтиже болашаққа кепіл емес.`],
+    [/^Step (\d+) of (\d+)$/, (m, a, b) => `${b} қадамның ${a}-сі`],
+    [/^(\d+) trades?$/, (m, n) => `${n} мәміле`],
+    [/^(\d+) closed trades?$/, (m, n) => `${n} жабық мәміле`],
+    [/^(\d+) trades? last week\. Guess first, then see the numbers\. About 2 minutes\.$/, (m, n) => `Өткен аптада ${n} мәміле. Алдымен болжаңыз, сосын сандарды көріңіз. Шамамен 2 минут.`],
+    [/^(\d+) of 3 match\.$/, (m, n) => `3-тің ${n}-і сәйкес.`],
+    [/^Before you trade: (.+)$/, (m, a) => `Саудаға дейін: ${a}`],
+    [/^Recall its (\d+) entry rules? from memory, then check\. 30 seconds\.$/, (m, n) => `Оның ${n} кіру ережесін есте шығарып, сосын тексеріңіз. 30 секунд.`],
+    [/^(.+): entry rules$/, (m, a) => `${a}: кіру ережелері`],
+    [/^(\d+) of (\d+) rules met\. You can still open the trade\.$/, (m, a, b) => `${b} ереженің ${a}-і орындалды. Мәмілені бәрібір ашуға болады.`],
+    [/^Daily loss stop is reached: (\S+)\. Stopping here is a good call\. Review the day tomorrow\.$/, (m, r) => `Күндік стопқа жеттіңіз: ${r}. Осы жерде тоқтау дұрыс шешім. Күнді ертең талдаңыз.`],
+    [/^"(.+)" earns (\S+) per trade over (\d+) trades\.(.*)$/, (m, s, r, n, rest) => `«${D[s] || s}» мәмілеге ${r} береді, ${n} мәміле.${rest}`],
+    [/^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(.*)$/, (m, d, mo, rest) => `${d} ${MON[mo]}${rest}`],
+    [/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})$/, (m, mo, y) => `${MON[mo]} ${y}`],
+    [/^· now (\S+) from peak · worst (\S+)$/, (m, a, b) => `· қазір шыңнан ${a} · ең нашары ${b}`],
+    [/^Imported (\d+) records$/, (m, n) => `${n} жазба импортталды`],
+    [/^Import (\d+) records\?$/, (m, n) => `${n} жазбаны импорттау керек пе?`],
+    [/^(\d+) wins?, (\d+) losses?$/, (m, a, b) => `${a} пайда, ${b} шығын`],
+    [/^(\d+) of (\d+) trades marked at entry$/, (m, a, b) => `${b} мәміленің ${a}-і кіруде белгіленген`],
+    [/^Best (.+) · worst (.+)$/, (m, a, b) => `Үздік ${tm(a)} · ең нашар ${tm(b)}`]
+  ];
+  const F = [[' Early signal: 30+ trades make it reliable.', ' Ерте белгі: 30 мәміледен бастап сенімді.']];
+  window.TJ_KK = { dict: D, patterns: P, frag: F };
+})();

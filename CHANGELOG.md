@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kazakh interface (Қазақша), first version: main screens, trade form, dashboard, weekly review and settings. Other text stays in English for now. Switch in Settings > General > Language or with KZ at the top of the intro.
 - Settings > General: "When trading feels too heavy", a quiet note with where to get help: 111 (Kazakhstan, free 24/7 contact center with psychological help), 112 for danger, and findahelpline.com for other countries.
 - Dashboard: "Before you trade" card. Recall one setup's entry rules from memory, then show them and mark Remembered all or Missed some. Remembered setups come back after 1, 3, 7, then 14 days; missed ones tomorrow. "Not today" hides it for the day.
 - Setups: "Entry checklist", up to 8 short rules. In the trade form, picking the setup shows them as checkboxes, with "x of y rules met". Never blocks the trade.
