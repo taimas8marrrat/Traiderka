@@ -650,7 +650,7 @@
     const num = (id, key, v, extra) => `<input id="${id}" class="num" type="number" step="${extra && extra.step || 'any'}" data-pref="${key}" value="${esc(v)}">`;
     let body = '';
     if (tab === 'general') {
-      body = `<div class="pset"><div class="prow"><div><b>Theme</b><div class="hint">Light, dark, or the same as your device.</div></div>${seg([['light', 'Light'], ['dark', 'Dark'], ['auto', 'Device']], s.theme, 'theme')}</div><div class="prow"><div><b>Language</b><div class="hint">Interface language. Numbers and tickers stay the same.</div></div>${seg([['en', 'English'], ['ru', 'Русский']], window.TJLang ? TJLang.get() : 'en', 'lang')}</div>
+      body = `<div class="pset"><div class="prow"><div><b>Theme</b><div class="hint">Light, dark, or the same as your device.</div></div>${seg([['light', 'Light'], ['dark', 'Dark'], ['auto', 'Device']], s.theme, 'theme')}</div><div class="prow"><div><b>Language</b><div class="hint">Interface language. Numbers and tickers stay the same.</div></div>${seg([['en', 'English'], ['ru', 'Русский'], ['kk', 'Қазақша']], window.TJLang ? TJLang.get() : 'en', 'lang')}</div>
         <div class="prow"><div><b>Intro and tour</b><div class="hint">Watch the welcome presentation and the button tour again.</div></div><button class="btn" data-act="replay-intro">Replay</button></div>
         <div class="prow"><div><b>Setups</b><div class="hint">Notes, links and example photos of your ideal setups.</div></div><button class="btn" data-act="nav" data-r="setups">Open</button></div>
         <div class="prow"><div><b>Notes</b><div class="hint">Topics with your rules and observations.</div></div><button class="btn" data-act="nav" data-r="notes">Open</button></div>
