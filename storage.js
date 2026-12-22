@@ -23,6 +23,14 @@
       };
     });
   }
+  /* "Delete all data" also removes the copy kept from before the app was renamed. */
+  function dropLegacy() {
+    return new Promise((resolve, reject) => {
+      const r = indexedDB.deleteDatabase(LEGACY_DB);
+      r.onsuccess = () => resolve();
+      r.onerror = () => reject(r.error);
+    });
+  }
   /* One time copy of old records into the new database. The old database is left untouched as a backup. */
   async function migrate(db) {
     let done = false;
@@ -76,7 +84,7 @@
       };
     },
     loadAll() { return tx('readonly', s => s.getAll()); },
-    clearAll() { return tx('readwrite', s => { s.clear(); }).then(ping); },
+    clearAll() { return tx('readwrite', s => { s.clear(); }).then(dropLegacy).then(ping); },
     onChange(cb) { if (chan) chan.onmessage = () => cb(); }
   };
 
