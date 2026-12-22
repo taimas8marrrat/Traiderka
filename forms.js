@@ -736,7 +736,13 @@
       const er = S.settings.errors.find(x => x.name.toLowerCase() === unq(g('error')).toLowerCase());
       const d = { kind: 'trade', id: TJ.uid8('t_'), accountId: acc.id, assetId: asset.id, symbol: asset.symbol, dir, entry, sl, tp: g('tp') === '' ? null : n(g('tp')), lot, pipSize: asset.pipSize, pipValue: asset.pipValue, entryTime, setupId: su ? su.id : '', links: {}, status: 'open', createdAt: Date.now() + i };
       const exit = n(g('exit')), exitTime = C.fromInput(g('closed'), off());
-      if (g('status').toLowerCase() === 'closed' && exit != null && exitTime != null && exitTime >= entryTime) Object.assign(d, { status: 'closed', exit, exitTime, errorId: er ? er.id : null, commission: n(g('commission')) || 0, swap: n(g('swap')) || 0, netOverride: null });
+      if (g('status').toLowerCase() === 'closed') {
+        if (exit == null || exitTime == null || exitTime < entryTime) { skipped.push('row ' + (i + 2) + ' is closed but has no valid exit price or time'); return; }
+        const commission = n(g('commission')) || 0, swap = n(g('swap')) || 0, gross = n(g('gross')), net = n(g('net'));
+        // a net that does not follow from gross minus costs was typed by hand, so it is kept
+        const manual = gross != null && net != null && Math.abs(gross - commission - swap - net) > 0.02;
+        Object.assign(d, { status: 'closed', exit, exitTime, errorId: er ? er.id : null, commission, swap, netOverride: manual ? net : null });
+      }
       docs.push(d);
     });
     if (!docs.length) return { error: skipped.length ? 'Nothing to import: ' + [...new Set(skipped)].slice(0, 3).join('; ') + '.' : 'No rows found.' };

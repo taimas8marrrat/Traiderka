@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Fixed: importing trades from CSV keeps a net result typed by hand. Before, it was replaced by the calculated one.
+- Fixed: a closed trade with a broken exit price or time in the CSV is skipped with a message. Before, it was added as an open trade.
+- Fixed: "Delete all data" also removes the old copy of the journal kept from before the app was renamed.
+- Automatic tests (calculations and data import) run on every change.
 - Kazakh interface (Қазақша), first version: main screens, trade form, dashboard, weekly review and settings. Other text stays in English for now. Switch in Settings > General > Language or with KZ at the top of the intro.
 - Settings > General: "When trading feels too heavy", a quiet note with where to get help: 111 (Kazakhstan, free 24/7 contact center with psychological help), 112 for danger, and findahelpline.com for other countries.
 - Dashboard: "Before you trade" card. Recall one setup's entry rules from memory, then show them and mark Remembered all or Missed some. Remembered setups come back after 1, 3, 7, then 14 days; missed ones tomorrow. "Not today" hides it for the day.

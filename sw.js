@@ -1,7 +1,7 @@
 /* Traiderka service worker: lets the app install and work offline.
    Network first, bypassing the browser's HTTP cache so updates arrive at once; cached copy when offline.
    Bump CACHE on every release. */
-const CACHE = 'traiderka-v16';
+const CACHE = 'traiderka-v17';
 const FILES = ['./', 'index.html', 'style.css', 'core.js', 'app.js', 'analytics.js', 'forms.js', 'share.js', 'setups.js', 'notes.js', 'review.js', 'progress.js', 'resources.js', 'backtest.js', 'storage.js', 'boot.js', 'pwa.js', 'theme.js', 'i18n-kk.js', 'i18n.js', 'design.css', 'intro.css', 'intro.js', 'fonts/inter.woff2', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 const KNOWN = new Set(FILES.map(f => new URL(f, self.location).href));
 

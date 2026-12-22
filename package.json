@@ -1,0 +1,7 @@
+{
+  "name": "traiderka-tests",
+  "private": true,
+  "description": "Only for automatic tests. The app itself needs no build.",
+  "scripts": { "test": "node --test tests/core.test.js tests/app.test.js" },
+  "devDependencies": { "playwright": "1.63.0" }
+}
